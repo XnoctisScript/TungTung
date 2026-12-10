@@ -27,6 +27,6 @@ export const PAGE_TO_ICON: Record<DashboardPage, string> = {
 	[DashboardPage.Home]: "rbxassetid://8992031167",
 	[DashboardPage.Apps]: "rbxassetid://8992031246",
 	[DashboardPage.Scripts]: "rbxassetid://8992030918",
-	[DashboardPage.Music]: "rbxassetid://6034328955",
+	[DashboardPage.Music]: "rbxassetid://10734905958",
 	[DashboardPage.Options]: "rbxassetid://8992031056",
 };

@@ -18,7 +18,7 @@ const SPRING_OPTIONS: SpringOptions = {
 
 function Sliders() {
 	return (
-		<Canvas size={px(278, 187)} position={px(0, 368)}>
+		<Canvas size={px(278, 187)} position={px(0, 260)}>
 			<Slider
 				display="Flight"
 				hint="<font face='GothamBlack'>Configure flight</font> in studs per second"
