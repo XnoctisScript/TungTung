@@ -30,7 +30,7 @@ function Sliders() {
 			/>
 			<Slider
 				display="Speed"
-				hint="<font face='GothamBlack'>Configure speed</font> in studs per second"
+				hint="<font face='GothamBlack'>Configure CFrame speed</font> in studs per second"
 				jobName="walkSpeed"
 				units="studs/s"
 				min={0}

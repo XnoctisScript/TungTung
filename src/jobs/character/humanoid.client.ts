@@ -1,4 +1,4 @@
-import { Players } from "@rbxts/services";
+import { Players, RunService } from "@rbxts/services";
 import { getStore, onJobChange } from "jobs/helpers/job-store";
 import { JobWithValue } from "store/models/jobs.model";
 
@@ -6,7 +6,6 @@ const JUMP_POWER_CONSTANT = 349.24;
 
 const player = Players.LocalPlayer;
 const defaults = {
-	walkSpeed: 16,
 	jumpHeight: 7.2,
 };
 
@@ -14,6 +13,7 @@ async function main() {
 	const store = await getStore();
 
 	let humanoid = player.Character?.FindFirstChildWhichIsA("Humanoid");
+	let rootPart = player.Character?.FindFirstChild("HumanoidRootPart") as BasePart | undefined;
 
 	// References to the Humanoid state in the Rodux store.
 	const state = store.getState();
@@ -21,11 +21,7 @@ async function main() {
 	let jumpHeightJob = state.jobs.jumpHeight;
 
 	await onJobChange("walkSpeed", (job) => {
-		if (job.active && !walkSpeedJob.active) {
-			setDefaultWalkSpeed(humanoid);
-		}
 		walkSpeedJob = job;
-		updateWalkSpeed(humanoid, walkSpeedJob);
 	});
 
 	await onJobChange("jumpHeight", (job) => {
@@ -36,47 +32,42 @@ async function main() {
 		updateJumpHeight(humanoid, jumpHeightJob);
 	});
 
+	RunService.Heartbeat.Connect((deltaTime) => {
+		if (!walkSpeedJob.active || !humanoid || !rootPart) {
+			return;
+		}
+		const moveDir = humanoid.MoveDirection;
+		if (moveDir.Magnitude > 0) {
+			const extraSpeed = math.max(0, walkSpeedJob.value - humanoid.WalkSpeed);
+			if (extraSpeed > 0) {
+				rootPart.CFrame = rootPart.CFrame.add(moveDir.Unit.mul(extraSpeed * deltaTime));
+			}
+		}
+	});
+
 	player.CharacterAdded.Connect((character) => {
 		const newHumanoid = character.WaitForChild("Humanoid", 5);
+		const newRoot = character.WaitForChild("HumanoidRootPart", 5);
+		if (newRoot && newRoot.IsA("BasePart")) {
+			rootPart = newRoot;
+		}
 		if (newHumanoid && newHumanoid.IsA("Humanoid")) {
 			humanoid = newHumanoid;
 
-			setDefaultWalkSpeed(newHumanoid);
 			setDefaultJumpHeight(newHumanoid);
 
-			if (walkSpeedJob.active) {
-				updateWalkSpeed(newHumanoid, walkSpeedJob);
-			}
 			if (jumpHeightJob.active) {
 				updateJumpHeight(newHumanoid, jumpHeightJob);
 			}
 		}
 	});
 
-	setDefaultWalkSpeed(humanoid);
 	setDefaultJumpHeight(humanoid);
-}
-
-function setDefaultWalkSpeed(humanoid: Humanoid | undefined) {
-	if (humanoid) {
-		defaults.walkSpeed = humanoid.WalkSpeed;
-	}
 }
 
 function setDefaultJumpHeight(humanoid: Humanoid | undefined) {
 	if (humanoid) {
 		defaults.jumpHeight = humanoid.JumpHeight;
-	}
-}
-
-function updateWalkSpeed(humanoid: Humanoid | undefined, walkSpeedJob: JobWithValue<number>) {
-	if (!humanoid) {
-		return;
-	}
-	if (walkSpeedJob.active) {
-		humanoid.WalkSpeed = walkSpeedJob.value;
-	} else {
-		humanoid.WalkSpeed = defaults.walkSpeed;
 	}
 }
 
