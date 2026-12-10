@@ -1016,30 +1016,46 @@ function Music() {
 							CanvasSize={px(0, displayedList.size() * (ENTRY_HEIGHT + ENTRY_PADDING))}
 							BackgroundTransparency={1}
 							BorderSizePixel={0}
+							ClipsDescendants
 							ScrollBarThickness={0}
 							ScrollBarImageTransparency={1}
 						>
 							{displayedList.map((track, index) => {
 								const isCurrent = currentTrack?.id === track.id;
 								return (
-									<BrightButton
+									<textbutton
 										Key={track.id}
-										onActivate={() => playTrack(track)}
-										size={new UDim2(1, 0, 0, ENTRY_HEIGHT)}
-										position={px(0, index * (ENTRY_HEIGHT + ENTRY_PADDING))}
-										radius={12}
-										color={isCurrent ? accent : theme.button.background}
-										transparency={isCurrent ? 0.2 : 0.45}
+										Text=""
+										AutoButtonColor={false}
+										Size={new UDim2(1, 0, 0, ENTRY_HEIGHT)}
+										Position={px(0, index * (ENTRY_HEIGHT + ENTRY_PADDING))}
+										BackgroundColor3={accent}
+										BackgroundTransparency={isCurrent ? 0.84 : 1}
+										BorderSizePixel={0}
+										Event={{
+											Activated: () => playTrack(track),
+										}}
 									>
+										<uicorner CornerRadius={new UDim(0, 10)} />
+										{isCurrent && (
+											<frame
+												Size={px(3, 28)}
+												Position={px(8, 16)}
+												BackgroundColor3={accent}
+												BorderSizePixel={0}
+											>
+												<uicorner CornerRadius={new UDim(1, 0)} />
+											</frame>
+										)}
 										<textlabel
 											Text={track.title}
-											Font="GothamBold"
+											Font={isCurrent ? "GothamBlack" : "GothamBold"}
 											TextSize={14}
-											TextColor3={theme.foreground}
+											TextColor3={isCurrent ? accent : theme.foreground}
 											TextXAlignment="Left"
 											TextTruncate="AtEnd"
-											Position={px(16, 10)}
-											Size={new UDim2(1, -32, 0, 20)}
+											Position={px(isCurrent ? 20 : 10, 10)}
+											Size={new UDim2(1, isCurrent ? -30 : -20, 0, 20)}
 											BackgroundTransparency={1}
 										/>
 										<textlabel
@@ -1047,14 +1063,14 @@ function Music() {
 											Font="Gotham"
 											TextSize={12}
 											TextColor3={theme.foreground}
-											TextTransparency={0.4}
+											TextTransparency={isCurrent ? 0.2 : 0.48}
 											TextXAlignment="Left"
 											TextTruncate="AtEnd"
-											Position={px(16, 32)}
-											Size={new UDim2(1, -32, 0, 16)}
+											Position={px(isCurrent ? 20 : 10, 32)}
+											Size={new UDim2(1, isCurrent ? -30 : -20, 0, 16)}
 											BackgroundTransparency={1}
 										/>
-									</BrightButton>
+									</textbutton>
 								);
 							})}
 						</scrollingframe>
