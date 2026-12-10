@@ -1,5 +1,6 @@
 import Roact from "@rbxts/roact";
 import { hooked, useBinding, useState } from "@rbxts/roact-hooked";
+import Border from "components/Border";
 import BrightButton from "components/BrightButton";
 import BrightSlider from "components/BrightSlider";
 import Canvas from "components/Canvas";
@@ -85,61 +86,82 @@ function SliderComponent(props: {
 
 	return (
 		<Canvas size={px(278, 49)} position={px(0, props.position)}>
-			<BrightSlider
-				onValueChanged={setValue}
-				onRelease={() => dispatch(setJobValue(props.jobName, math.round(value.getValue())))}
-				min={props.min}
-				max={props.max}
-				initialValue={job.value}
-				size={px(193, 49)}
-				position={px(0, 0)}
-				radius={8}
-				color={theme.slider.background}
-				accentColor={accent}
-				borderEnabled={theme.slider.outlined}
-				borderColor={theme.slider.foreground}
-				transparency={theme.slider.backgroundTransparency}
-				indicatorTransparency={theme.slider.indicatorTransparency}
+			{/* Left: Slider (right corners clipped flat at x=193) */}
+			<Canvas size={px(193, 49)} position={px(0, 0)} clipsDescendants>
+				<BrightSlider
+					onValueChanged={setValue}
+					onRelease={() => dispatch(setJobValue(props.jobName, math.round(value.getValue())))}
+					min={props.min}
+					max={props.max}
+					initialValue={job.value}
+					size={px(201, 49)}
+					position={px(0, 0)}
+					radius={8}
+					color={theme.slider.background}
+					accentColor={accent}
+					borderEnabled={false}
+					borderColor={theme.slider.foreground}
+					transparency={theme.slider.backgroundTransparency}
+					indicatorTransparency={theme.slider.indicatorTransparency}
+				/>
+			</Canvas>
+
+			{/* Right: Toggle Button (left corners clipped flat at x=193) */}
+			<Canvas size={px(85, 49)} position={px(193, 0)} clipsDescendants>
+				<BrightButton
+					onActivate={() => dispatch(setJobActive(props.jobName, !job.active))}
+					onHover={(hovered) => {
+						if (hovered) {
+							setHovered(true);
+							dispatch(setHint(props.hint));
+						} else {
+							setHovered(false);
+							dispatch(clearHint());
+						}
+					}}
+					size={px(93, 49)}
+					position={px(-8, 0)}
+					radius={8}
+					color={buttonBackground}
+					borderEnabled={false}
+					borderColor={buttonForeground}
+					transparency={theme.button.backgroundTransparency}
+				>
+					<textlabel
+						Font="GothamBold"
+						Text={props.display}
+						TextSize={15}
+						TextColor3={buttonForeground}
+						TextXAlignment="Center"
+						TextYAlignment="Center"
+						TextTransparency={useSpring(
+							job.active
+								? 0
+								: hovered
+								? theme.button.foregroundTransparency - 0.25
+								: theme.button.foregroundTransparency,
+							{},
+						)}
+						Size={px(85, 49)}
+						Position={px(8, 0)}
+						BackgroundTransparency={1}
+					/>
+				</BrightButton>
+			</Canvas>
+
+			{/* Center divider */}
+			<frame
+				Size={px(1, 47)}
+				Position={px(193, 1)}
+				BackgroundColor3={theme.slider.foreground}
+				BackgroundTransparency={0.8}
+				BorderSizePixel={0}
 			/>
 
-			<BrightButton
-				onActivate={() => dispatch(setJobActive(props.jobName, !job.active))}
-				onHover={(hovered) => {
-					if (hovered) {
-						setHovered(true);
-						dispatch(setHint(props.hint));
-					} else {
-						setHovered(false);
-						dispatch(clearHint());
-					}
-				}}
-				size={px(85, 49)}
-				position={px(193, 0)}
-				radius={8}
-				color={buttonBackground}
-				borderEnabled={theme.button.outlined}
-				borderColor={buttonForeground}
-				transparency={theme.button.backgroundTransparency}
-			>
-				<textlabel
-					Font="GothamBold"
-					Text={props.display}
-					TextSize={15}
-					TextColor3={buttonForeground}
-					TextXAlignment="Center"
-					TextYAlignment="Center"
-					TextTransparency={useSpring(
-						job.active
-							? 0
-							: hovered
-							? theme.button.foregroundTransparency - 0.25
-							: theme.button.foregroundTransparency,
-						{},
-					)}
-					Size={scale(1, 1)}
-					BackgroundTransparency={1}
-				/>
-			</BrightButton>
+			{/* Unified outer border */}
+			{(theme.slider.outlined || theme.button.outlined) && (
+				<Border color={theme.slider.foreground} radius={8} transparency={0.8} />
+			)}
 		</Canvas>
 	);
 }
