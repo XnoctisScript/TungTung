@@ -14,7 +14,7 @@ import { getColorInSequence, hex } from "utils/color3";
 import { px, scale } from "utils/udim2";
 import NavbarTab from "./NavbarTab";
 
-const TAB_COUNT = 6;
+const TAB_COUNT = 5;
 const TAB_WIDTH = 80;
 const NAVBAR_SIZE = px(TAB_COUNT * TAB_WIDTH, 56);
 
@@ -84,7 +84,6 @@ function Navbar() {
 			<NavbarTab page={DashboardPage.Apps} />
 			<NavbarTab page={DashboardPage.Scripts} />
 			<NavbarTab page={DashboardPage.Music} />
-			<NavbarTab page={DashboardPage.Search} />
 			<NavbarTab page={DashboardPage.Options} />
 
 			{/* Effects */}

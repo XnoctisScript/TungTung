@@ -8,7 +8,6 @@ import Home from "./Home";
 import Music from "./Music";
 import Options from "./Options";
 import Scripts from "./Scripts";
-import Search from "./Search";
 
 function Pages() {
 	const currentPage = useCurrentPage();
@@ -19,7 +18,6 @@ function Pages() {
 			<Apps Key="apps" />
 			{isScriptsVisible && <Scripts Key="scripts" />}
 			<Music Key="music" />
-			<Search Key="search" />
 			<Options Key="options" />
 		</>
 	);
