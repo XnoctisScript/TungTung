@@ -31,8 +31,8 @@ function NavbarTab({ page }: Props) {
 				Text=""
 				AutoButtonColor={false}
 				Active={!isActive}
-				Size={px(54, 54)}
-				Position={new UDim2(0.5, 0, 0.5, -10)}
+				Size={px(52, 52)}
+				Position={new UDim2(0.5, 0, 0.5, -5)}
 				AnchorPoint={new Vector2(0.5, 0.5)}
 				BackgroundTransparency={1}
 				ZIndex={3}
@@ -42,26 +42,21 @@ function NavbarTab({ page }: Props) {
 					MouseLeave: () => setHovered(false),
 				}}
 			>
-				{/* Inactive circle base */}
+				{/* Elevated circular base */}
 				<frame
 					Size={scale(1, 1)}
-					BackgroundColor3={theme.background}
-					BackgroundTransparency={useSpring(isHovered ? 0.05 : 0.15, {})}
+					BackgroundColor3={theme.foreground}
+					BackgroundTransparency={useSpring(isHovered ? 0.82 : 0.88, {})}
 					BorderSizePixel={0}
 				>
 					<uicorner CornerRadius={new UDim(1, 0)} />
-					<uistroke
-						Color={theme.foreground}
-						Transparency={useSpring(isActive ? 1 : isHovered ? 0.55 : 0.78, {})}
-						Thickness={1}
-					/>
 				</frame>
 
-				{/* Active accent circle */}
+				{/* Accent fill (subtle tint when inactive, full vibrant gradient when active) */}
 				<frame
 					Size={scale(1, 1)}
 					BackgroundColor3={hex("#FFFFFF")}
-					BackgroundTransparency={activeSpring.map((a) => 1 - a)}
+					BackgroundTransparency={activeSpring.map((a) => 0.72 * (1 - a))}
 					BorderSizePixel={0}
 				>
 					<uicorner CornerRadius={new UDim(1, 0)} />
@@ -77,8 +72,8 @@ function NavbarTab({ page }: Props) {
 					ImageRectOffset={musicIcon.rectOffset}
 					ImageRectSize={musicIcon.rectSize}
 					ImageColor3={theme.foreground}
-					ImageTransparency={useSpring(isActive ? 0 : isHovered ? 0.25 : 0.45, {})}
-					Size={px(26, 26)}
+					ImageTransparency={useSpring(isActive ? 0 : isHovered ? 0.15 : 0.3, {})}
+					Size={px(24, 24)}
 					Position={scale(0.5, 0.5)}
 					AnchorPoint={new Vector2(0.5, 0.5)}
 					BackgroundTransparency={1}

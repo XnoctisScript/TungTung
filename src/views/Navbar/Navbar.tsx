@@ -17,6 +17,19 @@ import NavbarTab from "./NavbarTab";
 const TAB_COUNT = 5;
 const TAB_WIDTH = 80;
 const NAVBAR_SIZE = px(TAB_COUNT * TAB_WIDTH, 56);
+const WAVE_WIDTH = 140;
+const WAVE_PEAK = 18;
+const WAVE_SLICE_WIDTH = 2;
+const WAVE_SLICES: Array<{ x: number; h: number }> = [];
+
+for (let x = 0; x < WAVE_WIDTH; x += WAVE_SLICE_WIDTH) {
+	const t = (x + WAVE_SLICE_WIDTH * 0.5 - WAVE_WIDTH * 0.5) / (WAVE_WIDTH * 0.5);
+	const c = math.cos(t * math.pi * 0.5);
+	const h = math.round(WAVE_PEAK * c * c);
+	if (h > 0) {
+		WAVE_SLICES.push({ x, h });
+	}
+}
 
 function Navbar() {
 	const theme = useTheme("navbar");
@@ -48,31 +61,23 @@ function Navbar() {
 				sequenceColor={alpha.map((a) => getColorInSequence(theme.accentGradient.color, a + 0.5 / TAB_COUNT))}
 			/>
 
-			{/* Raised center dome for Music tab */}
+			{/* Smooth bell-curve wave above center Music tab */}
 			<frame
-				Size={px(88, 16)}
-				Position={new UDim2(0.5, 0, 0, -16)}
+				Size={px(WAVE_WIDTH, WAVE_PEAK)}
+				Position={new UDim2(0.5, 0, 0, -WAVE_PEAK)}
 				AnchorPoint={new Vector2(0.5, 0)}
 				BackgroundTransparency={1}
-				ClipsDescendants
 			>
-				<frame
-					Size={px(86, 86)}
-					Position={new UDim2(0.5, 0, 0, 2)}
-					AnchorPoint={new Vector2(0.5, 0)}
-					BackgroundColor3={theme.background}
-					BackgroundTransparency={theme.transparency}
-					BorderSizePixel={0}
-				>
-					<uicorner CornerRadius={new UDim(1, 0)} />
-					{theme.backgroundGradient && (
-						<uigradient
-							Color={theme.backgroundGradient.color}
-							Transparency={theme.backgroundGradient.transparency}
-							Rotation={theme.backgroundGradient.rotation}
-						/>
-					)}
-				</frame>
+				{WAVE_SLICES.map((slice) => (
+					<frame
+						Key={`wave-${slice.x}`}
+						Size={px(WAVE_SLICE_WIDTH, slice.h)}
+						Position={px(slice.x, WAVE_PEAK - slice.h)}
+						BackgroundColor3={theme.background}
+						BackgroundTransparency={theme.transparency}
+						BorderSizePixel={0}
+					/>
+				))}
 			</frame>
 
 			{/* Body */}
@@ -105,8 +110,26 @@ function Navbar() {
 				</frame>
 			</Canvas>
 
-			{/* Overlapping border */}
-			{theme.outlined && <Border Key="border" color={theme.foreground} radius={8} transparency={0.8} />}
+			{/* Overlapping border (cut out across the center wave so no line crosses the bump) */}
+			{theme.outlined && (
+				<>
+					<Canvas Key="border-left" position={px(0, 0)} size={px(130, 56)} clipsDescendants>
+						<Canvas size={NAVBAR_SIZE}>
+							<Border color={theme.foreground} radius={8} transparency={0.8} />
+						</Canvas>
+					</Canvas>
+					<Canvas Key="border-right" position={px(270, 0)} size={px(130, 56)} clipsDescendants>
+						<Canvas position={px(-270, 0)} size={NAVBAR_SIZE}>
+							<Border color={theme.foreground} radius={8} transparency={0.8} />
+						</Canvas>
+					</Canvas>
+					<Canvas Key="border-bottom" position={px(130, 54)} size={px(140, 2)} clipsDescendants>
+						<Canvas position={px(-130, -54)} size={NAVBAR_SIZE}>
+							<Border color={theme.foreground} radius={8} transparency={0.8} />
+						</Canvas>
+					</Canvas>
+				</>
+			)}
 
 			{/* Tabs */}
 			<NavbarTab page={DashboardPage.Home} />
