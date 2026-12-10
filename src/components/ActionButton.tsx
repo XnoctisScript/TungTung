@@ -16,9 +16,10 @@ interface Props {
 	image: string;
 	position: UDim2;
 	canDeactivate?: boolean;
+	borderEnabled?: boolean;
 }
 
-function ActionButton({ action, hint, theme, image, position, canDeactivate }: Props) {
+function ActionButton({ action, hint, theme, image, position, canDeactivate, borderEnabled }: Props) {
 	const dispatch = useAppDispatch();
 	const active = useAppSelector((state) => state.jobs[action].active);
 
@@ -64,7 +65,7 @@ function ActionButton({ action, hint, theme, image, position, canDeactivate }: P
 			position={position}
 			radius={8}
 			color={background}
-			borderEnabled={theme.button.outlined}
+			borderEnabled={borderEnabled ?? theme.button.outlined}
 			borderColor={foreground}
 			transparency={theme.button.backgroundTransparency}
 		>

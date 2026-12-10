@@ -16,6 +16,7 @@ function Actions() {
 				image="rbxassetid://8992253933"
 				position={px(217, 0)}
 				canDeactivate
+				borderEnabled={false}
 			/>
 		</Canvas>
 	);
