@@ -91,7 +91,7 @@ function SliderComponent(props: {
 				min={props.min}
 				max={props.max}
 				initialValue={job.value}
-				size={px(181, 49)}
+				size={px(193, 49)}
 				position={px(0, 0)}
 				radius={8}
 				color={theme.slider.background}
