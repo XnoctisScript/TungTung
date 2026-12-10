@@ -54,6 +54,7 @@ function Sliders() {
 				min={0}
 				max={500}
 				position={138}
+				connectBottomRight
 			/>
 		</Canvas>
 	);
@@ -69,6 +70,7 @@ function SliderComponent(props: {
 	min: number;
 	max: number;
 	position: number;
+	connectBottomRight?: boolean;
 }) {
 	const theme = useTheme("home").profile;
 	const dispatch = useAppDispatch();
@@ -163,7 +165,7 @@ function SliderComponent(props: {
 							dispatch(clearHint());
 						}
 					}}
-					size={px(93, 49)}
+					size={px(93, props.connectBottomRight ? 57 : 49)}
 					position={px(-8, 0)}
 					radius={8}
 					color={buttonBackground}
@@ -204,9 +206,23 @@ function SliderComponent(props: {
 			/>
 
 			{/* Unified outer border */}
-			{(theme.slider.outlined || theme.button.outlined) && (
-				<Border color={theme.slider.foreground} radius={8} transparency={0.8} />
-			)}
+			{(theme.slider.outlined || theme.button.outlined) &&
+				(props.connectBottomRight ? (
+					<>
+						<Canvas size={px(194, 49)} position={px(0, 0)} clipsDescendants>
+							<Canvas size={px(202, 49)}>
+								<Border color={theme.slider.foreground} radius={8} transparency={0.8} />
+							</Canvas>
+						</Canvas>
+						<Canvas size={px(85, 49)} position={px(193, 0)} clipsDescendants>
+							<Canvas size={px(93, 57)} position={px(-8, 0)}>
+								<Border color={theme.slider.foreground} radius={8} transparency={0.8} />
+							</Canvas>
+						</Canvas>
+					</>
+				) : (
+					<Border color={theme.slider.foreground} radius={8} transparency={0.8} />
+				))}
 		</Canvas>
 	);
 }
