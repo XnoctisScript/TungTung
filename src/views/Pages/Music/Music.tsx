@@ -649,27 +649,8 @@ function Music() {
 				{/* 1. Left Album Cover & Volume Tower */}
 				<Card index={0} page={DashboardPage.Music} theme={theme} size={px(220, 440)} position={new UDim2(0, 0, 1, 0)}>
 					<Canvas padding={{ top: 20, left: 20, right: 20, bottom: 20 }}>
-						{/* Status pill */}
-						<Canvas size={new UDim2(1, 0, 0, 22)}>
-							<Fill
-								color={isPlaying ? accent : theme.button.background}
-								transparency={isPlaying ? 0.78 : 0.25}
-								radius={11}
-							/>
-							<textlabel
-								Text={status}
-								Font="GothamBold"
-								TextSize={11}
-								TextColor3={theme.foreground}
-								TextTruncate="AtEnd"
-								Size={new UDim2(1, -16, 1, 0)}
-								Position={px(8, 0)}
-								BackgroundTransparency={1}
-							/>
-						</Canvas>
-
 						{/* Album Cover */}
-						<Canvas anchor={new Vector2(0.5, 0)} position={new UDim2(0.5, 0, 0, 36)} size={px(160, 160)}>
+						<Canvas anchor={new Vector2(0.5, 0)} position={new UDim2(0.5, 0, 0, 4)} size={px(176, 176)}>
 							{isPlaying && (
 								<Glow
 									radius={GlowRadius.Size146}
@@ -708,28 +689,6 @@ function Music() {
 							<Border color={theme.foreground} radius={16} transparency={0.82} />
 						</Canvas>
 
-						{/* 5-Bar Equalizer */}
-						<Canvas anchor={new Vector2(0.5, 0)} position={new UDim2(0.5, 0, 0, 210)} size={px(76, 18)}>
-							{[0, 1, 2, 3, 4].map((barIndex) => {
-								const h = isPlaying
-									? 0.35 + 0.65 * math.abs(math.sin(eqClock * (4 + barIndex * 0.9) + barIndex * 1.3))
-									: 0.2;
-								return (
-									<frame
-										Key={`eq-${barIndex}`}
-										AnchorPoint={new Vector2(0, 1)}
-										Position={new UDim2(0, barIndex * 16, 1, 0)}
-										Size={new UDim2(0, 10, h, 0)}
-										BackgroundColor3={isPlaying ? accent : theme.foreground}
-										BackgroundTransparency={isPlaying ? 0.1 : 0.7}
-										BorderSizePixel={0}
-									>
-										<uicorner CornerRadius={new UDim(1, 0)} />
-									</frame>
-								);
-							})}
-						</Canvas>
-
 						{/* Track Title & Artist */}
 						<textlabel
 							Text={currentTrack ? currentTrack.title : "Nothing Playing"}
@@ -737,7 +696,7 @@ function Music() {
 							TextSize={15}
 							TextColor3={theme.foreground}
 							TextTruncate="AtEnd"
-							Position={px(0, 240)}
+							Position={px(0, 200)}
 							Size={new UDim2(1, 0, 0, 22)}
 							BackgroundTransparency={1}
 						/>
@@ -748,29 +707,18 @@ function Music() {
 							TextColor3={theme.foreground}
 							TextTransparency={0.45}
 							TextTruncate="AtEnd"
-							Position={px(0, 264)}
+							Position={px(0, 224)}
 							Size={new UDim2(1, 0, 0, 16)}
 							BackgroundTransparency={1}
 						/>
 
 						{/* Volume slider */}
-						<textlabel
-							Text={`Volume  ${math.round(volume * 100)}%`}
-							Font="GothamBold"
-							TextSize={11}
-							TextColor3={theme.foreground}
-							TextTransparency={0.4}
-							TextXAlignment="Left"
-							Position={px(0, 330)}
-							Size={new UDim2(1, 0, 0, 14)}
-							BackgroundTransparency={1}
-						/>
 						<BrightSlider
 							min={0}
 							max={100}
 							initialValue={50}
-							size={new UDim2(1, 0, 0, 34)}
-							position={px(0, 350)}
+							size={new UDim2(1, 0, 0, 38)}
+							position={new UDim2(0, 0, 1, -38)}
 							radius={10}
 							color={theme.slider.background}
 							accentColor={accent}
@@ -1118,52 +1066,11 @@ function Music() {
 					anchor={new Vector2(1, 1)}
 				>
 					<Canvas padding={{ top: 20, left: 22, right: 22, bottom: 20 }}>
-						<textlabel
-							Text="Lyrics"
-							Font="GothamBlack"
-							TextSize={20}
-							TextColor3={theme.foreground}
-							TextXAlignment="Left"
-							TextYAlignment="Top"
-							Size={px(120, 24)}
-							BackgroundTransparency={1}
-						/>
-						<textlabel
-							Text={lyricsStatus}
-							Font="GothamBold"
-							TextSize={11}
-							TextColor3={theme.foreground}
-							TextTransparency={0.45}
-							TextXAlignment="Right"
-							TextYAlignment="Center"
-							Position={new UDim2(1, -120, 0, 2)}
-							Size={px(120, 20)}
-							BackgroundTransparency={1}
-						/>
-
-						{lyrics.size() === 0 ? (
-							<textlabel
-								Text={
-									currentTrack
-										? "No synced or plain lyrics found for this track."
-										: "Play any song to load lyrics."
-								}
-								Font="Gotham"
-								TextSize={13}
-								TextColor3={theme.foreground}
-								TextTransparency={0.45}
-								TextWrapped
-								TextXAlignment="Left"
-								TextYAlignment="Top"
-								Position={px(0, 44)}
-								Size={new UDim2(1, 0, 0, 60)}
-								BackgroundTransparency={1}
-							/>
-						) : (
+						{lyrics.size() > 0 && (
 							<scrollingframe
 								Ref={lyricsScrollRef}
-								Position={px(0, 40)}
-								Size={new UDim2(1, 0, 1, -40)}
+								Position={px(0, 0)}
+								Size={scale(1, 1)}
 								CanvasSize={px(0, lyrics.size() * (LYRIC_HEIGHT + 4) + 20)}
 								BackgroundTransparency={1}
 								BorderSizePixel={0}
