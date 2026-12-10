@@ -12,6 +12,7 @@ import { useScale } from "hooks/use-scale";
 import { useTheme } from "hooks/use-theme";
 import { DashboardPage } from "store/models/dashboard.model";
 import { useMoltoIcon } from "utils/molto-icon";
+import { registerMusicVolumeHandler, updateMusicWidgetState } from "utils/music-sync";
 import { px, scale } from "utils/udim2";
 
 const MUSIC_FOLDER = "_orca/music";
@@ -297,6 +298,21 @@ function Music() {
 	currentRef.current = currentTrack;
 	loopRef.current = isLooped;
 	shuffleRef.current = isShuffled;
+
+	useEffect(() => {
+		registerMusicVolumeHandler((vol) => setVolume(vol));
+		return () => {
+			registerMusicVolumeHandler(undefined);
+		};
+	}, []);
+
+	useEffect(() => {
+		updateMusicWidgetState({
+			coverAsset: currentTrack?.coverAsset,
+			isPlaying,
+			volume,
+		});
+	}, [currentTrack?.coverAsset, isPlaying, volume]);
 
 	function resolveClientId(): string {
 		if (clientIdRef.current !== undefined) {
