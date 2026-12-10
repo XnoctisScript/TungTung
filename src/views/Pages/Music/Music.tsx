@@ -790,13 +790,13 @@ function Music() {
 								borderColor={theme.button.foreground}
 								transparency={theme.button.backgroundTransparency}
 							>
-								<textlabel
-									Text="SHF"
-									Font="GothamBlack"
-									TextSize={11}
-									TextColor3={theme.foreground}
-									TextTransparency={isShuffled ? 0 : 0.45}
-									Size={scale(1, 1)}
+								<imagelabel
+									Image="rbxassetid://10734953451"
+									ImageColor3={theme.foreground}
+									ImageTransparency={isShuffled ? 0 : 0.45}
+									Size={px(18, 18)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
 								/>
 							</BrightButton>
@@ -810,12 +810,12 @@ function Music() {
 								borderColor={theme.button.foreground}
 								transparency={theme.button.backgroundTransparency}
 							>
-								<textlabel
-									Text="<<"
-									Font="GothamBlack"
-									TextSize={14}
-									TextColor3={theme.foreground}
-									Size={scale(1, 1)}
+								<imagelabel
+									Image="rbxassetid://10734961526"
+									ImageColor3={theme.foreground}
+									Size={px(18, 18)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
 								/>
 							</BrightButton>
@@ -827,12 +827,12 @@ function Music() {
 								color={isPlaying ? accent : theme.foreground}
 								transparency={0}
 							>
-								<textlabel
-									Text={isPlaying ? "PAUSE" : "PLAY"}
-									Font="GothamBlack"
-									TextSize={13}
-									TextColor3={isPlaying ? theme.foreground : theme.background}
-									Size={scale(1, 1)}
+								<imagelabel
+									Image={isPlaying ? "rbxassetid://10734919336" : "rbxassetid://10734923549"}
+									ImageColor3={isPlaying ? theme.foreground : theme.background}
+									Size={px(20, 20)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
 								/>
 							</BrightButton>
@@ -846,12 +846,12 @@ function Music() {
 								borderColor={theme.button.foreground}
 								transparency={theme.button.backgroundTransparency}
 							>
-								<textlabel
-									Text=">>"
-									Font="GothamBlack"
-									TextSize={14}
-									TextColor3={theme.foreground}
-									Size={scale(1, 1)}
+								<imagelabel
+									Image="rbxassetid://10734961809"
+									ImageColor3={theme.foreground}
+									Size={px(18, 18)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
 								/>
 							</BrightButton>
@@ -865,13 +865,13 @@ function Music() {
 								borderColor={theme.button.foreground}
 								transparency={theme.button.backgroundTransparency}
 							>
-								<textlabel
-									Text="1X"
-									Font="GothamBlack"
-									TextSize={12}
-									TextColor3={theme.foreground}
-									TextTransparency={isLooped ? 0 : 0.45}
-									Size={scale(1, 1)}
+								<imagelabel
+									Image={isLooped ? "rbxassetid://10734933826" : "rbxassetid://10734933966"}
+									ImageColor3={theme.foreground}
+									ImageTransparency={isLooped ? 0 : 0.45}
+									Size={px(18, 18)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
 								/>
 							</BrightButton>
@@ -889,7 +889,7 @@ function Music() {
 				>
 					<Canvas padding={{ top: 18, left: 20, right: 20, bottom: 18 }}>
 						{/* Search + Tab switch */}
-						<Canvas size={new UDim2(1, -138, 0, 38)}>
+						<Canvas size={new UDim2(1, -96, 0, 38)}>
 							<Fill
 								color={theme.button.background}
 								transparency={theme.button.backgroundTransparency}
@@ -924,37 +924,37 @@ function Music() {
 						</Canvas>
 						<BrightButton
 							onActivate={() => runSearch()}
-							size={px(54, 38)}
-							position={new UDim2(1, -130, 0, 0)}
+							size={px(40, 38)}
+							position={new UDim2(1, -88, 0, 0)}
 							radius={10}
 							color={accent}
 							transparency={0}
 						>
-							<textlabel
-								Text="Go"
-								Font="GothamBlack"
-								TextSize={13}
-								TextColor3={theme.foreground}
-								Size={scale(1, 1)}
+							<imagelabel
+								Image="rbxassetid://10734943674"
+								ImageColor3={theme.foreground}
+								Size={px(18, 18)}
+								Position={scale(0.5, 0.5)}
+								AnchorPoint={new Vector2(0.5, 0.5)}
 								BackgroundTransparency={1}
 							/>
 						</BrightButton>
 						<BrightButton
 							onActivate={() => setBrowserTab(browserTab === "search" ? "queue" : "search")}
-							size={px(68, 38)}
-							position={new UDim2(1, -68, 0, 0)}
+							size={px(40, 38)}
+							position={new UDim2(1, -40, 0, 0)}
 							radius={10}
 							color={browserTab === "queue" ? theme.foreground : theme.button.background}
 							borderEnabled={theme.button.outlined}
 							borderColor={theme.button.foreground}
 							transparency={theme.button.backgroundTransparency}
 						>
-							<textlabel
-								Text={`Lib (${queue.size()})`}
-								Font="GothamBold"
-								TextSize={12}
-								TextColor3={browserTab === "queue" ? theme.background : theme.foreground}
-								Size={scale(1, 1)}
+							<imagelabel
+								Image="rbxassetid://10723427081"
+								ImageColor3={browserTab === "queue" ? theme.background : theme.foreground}
+								Size={px(18, 18)}
+								Position={scale(0.5, 0.5)}
+								AnchorPoint={new Vector2(0.5, 0.5)}
 								BackgroundTransparency={1}
 							/>
 						</BrightButton>
