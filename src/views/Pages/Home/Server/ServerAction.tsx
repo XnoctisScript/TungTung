@@ -15,9 +15,11 @@ interface Props {
 	icon: string;
 	size: UDim2;
 	position: UDim2;
+	borderEnabled?: boolean;
+	iconPosition?: UDim2;
 }
 
-function ServerAction({ action, hint, icon, size, position }: Props) {
+function ServerAction({ action, hint, icon, size, position, borderEnabled, iconPosition }: Props) {
 	const dispatch = useAppDispatch();
 	const theme = useTheme("home").server[action === "switchServer" ? "switchButton" : "rejoinButton"];
 	const active = useAppSelector((state) => state.jobs[action].active);
@@ -50,7 +52,7 @@ function ServerAction({ action, hint, icon, size, position }: Props) {
 			position={position}
 			radius={8}
 			color={background}
-			borderEnabled={theme.outlined}
+			borderEnabled={borderEnabled ?? theme.outlined}
 			borderColor={foreground}
 			transparency={theme.backgroundTransparency}
 		>
@@ -63,7 +65,7 @@ function ServerAction({ action, hint, icon, size, position }: Props) {
 				)}
 				AnchorPoint={new Vector2(0.5, 0.5)}
 				Size={px(36, 36)}
-				Position={scale(0.5, 0.5)}
+				Position={iconPosition ?? scale(0.5, 0.5)}
 				BackgroundTransparency={1}
 			/>
 		</BrightButton>

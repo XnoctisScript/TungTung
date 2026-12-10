@@ -22,7 +22,7 @@ function StatusLabel({ offset, index, units, getValue }: Props) {
 
 	const isOpen = useIsPageOpen(DashboardPage.Home);
 	const isVisible = useDelayedUpdate(isOpen, isOpen ? 330 + index * 100 : 300);
-	const valueLength = useMemo(() => TextService.GetTextSize(value + " ", 16, "GothamBold", new Vector2()).X, [value]);
+	const valueLength = useMemo(() => TextService.GetTextSize(value + " ", 13, "GothamBold", new Vector2()).X, [value]);
 
 	useInterval(() => {
 		setValue(getValue());
@@ -34,7 +34,7 @@ function StatusLabel({ offset, index, units, getValue }: Props) {
 				Text={value}
 				RichText
 				Font="GothamBold"
-				TextSize={16}
+				TextSize={13}
 				TextColor3={theme.foreground}
 				TextTransparency={useSpring(isVisible ? 0 : 1, { frequency: 2 })}
 				TextXAlignment="Left"
@@ -46,7 +46,7 @@ function StatusLabel({ offset, index, units, getValue }: Props) {
 				Text={units}
 				RichText
 				Font="GothamBold"
-				TextSize={16}
+				TextSize={13}
 				TextColor3={theme.foreground}
 				TextTransparency={useSpring(isVisible ? 0.4 : 1, {})}
 				TextXAlignment="Left"
