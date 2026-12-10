@@ -100,19 +100,7 @@ function SliderComponent(props: {
 				borderColor={theme.slider.foreground}
 				transparency={theme.slider.backgroundTransparency}
 				indicatorTransparency={theme.slider.indicatorTransparency}
-			>
-				<textlabel
-					Font="GothamBold"
-					Text={value.map((value) => `${math.round(value)} ${props.units}`)}
-					TextSize={15}
-					TextColor3={theme.slider.foreground}
-					TextXAlignment="Center"
-					TextYAlignment="Center"
-					TextTransparency={theme.slider.foregroundTransparency}
-					Size={scale(1, 1)}
-					BackgroundTransparency={1}
-				/>
-			</BrightSlider>
+			/>
 
 			<BrightButton
 				onActivate={() => dispatch(setJobActive(props.jobName, !job.active))}

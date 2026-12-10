@@ -7,7 +7,6 @@ import { DashboardPage } from "store/models/dashboard.model";
 import { px } from "utils/udim2";
 import Actions from "./Actions";
 import Avatar from "./Avatar";
-import Info from "./Info";
 import Sliders from "./Sliders";
 import Username from "./Username";
 
@@ -19,7 +18,6 @@ function Profile() {
 			<Canvas padding={{ left: 24, right: 24 }}>
 				<Avatar />
 				<Username />
-				<Info />
 				<Sliders />
 				<Actions />
 			</Canvas>
