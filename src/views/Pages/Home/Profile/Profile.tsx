@@ -14,7 +14,7 @@ function Profile() {
 	const theme = useTheme("home").profile;
 
 	return (
-		<Card index={1} page={DashboardPage.Home} theme={theme} size={px(326, 550)} position={new UDim2(0, 0, 1, 0)}>
+		<Card index={1} page={DashboardPage.Home} theme={theme} size={px(326, 590)} position={new UDim2(0, 0, 1, 0)}>
 			<Canvas padding={{ left: 24, right: 24 }}>
 				<Avatar />
 				<Username />

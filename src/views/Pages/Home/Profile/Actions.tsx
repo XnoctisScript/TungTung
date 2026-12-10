@@ -8,7 +8,7 @@ import { px } from "utils/udim2";
 function Actions() {
 	const theme = useTheme("home").profile;
 	return (
-		<Canvas anchor={new Vector2(0.5, 0)} size={px(278, 49)} position={new UDim2(0.5, 0, 0, 474)}>
+		<Canvas anchor={new Vector2(0.5, 0)} size={px(278, 49)} position={new UDim2(0.5, 0, 0, 512)}>
 			<ActionButton
 				action="refresh"
 				hint="<font face='GothamBlack'>Refresh</font> your character at this location"

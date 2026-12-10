@@ -38,7 +38,7 @@ function NavbarTab({ page }: Props) {
 				Image={PAGE_TO_ICON[page]}
 				ImageColor3={theme.foreground}
 				ImageTransparency={useSpring(isActive ? 0 : isHovered ? 0.5 : 0.75, {})}
-				Size={px(36, 36)}
+				Size={page === DashboardPage.Music ? px(28, 28) : px(36, 36)}
 				Position={scale(0.5, 0.5)}
 				AnchorPoint={new Vector2(0.5, 0.5)}
 				BackgroundTransparency={1}

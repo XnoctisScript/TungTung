@@ -8,7 +8,7 @@ import { px, scale } from "utils/udim2";
 function Username() {
 	const theme = useTheme("home").profile;
 	return (
-		<Canvas anchor={new Vector2(0.5, 0)} size={px(278, 44)} position={new UDim2(0.5, 0, 0, 188)}>
+		<Canvas anchor={new Vector2(0.5, 0)} size={px(278, 46)} position={new UDim2(0.5, 0, 0, 210)}>
 			<textlabel
 				Font="GothamBlack"
 				Text={Players.LocalPlayer.DisplayName}

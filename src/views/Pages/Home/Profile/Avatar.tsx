@@ -11,11 +11,11 @@ const AVATAR = `https://www.roblox.com/headshot-thumbnail/image?userId=${Players
 function Avatar() {
 	const theme = useTheme("home").profile;
 	return (
-		<Canvas anchor={new Vector2(0.5, 0)} size={px(160, 160)} position={new UDim2(0.5, 0, 0, 18)}>
+		<Canvas anchor={new Vector2(0.5, 0)} size={px(174, 174)} position={new UDim2(0.5, 0, 0, 22)}>
 			<imagelabel
 				Image={AVATAR}
-				Size={px(130, 130)}
-				Position={px(15, 15)}
+				Size={px(140, 140)}
+				Position={px(17, 17)}
 				BackgroundColor3={theme.avatar.background}
 				BackgroundTransparency={theme.avatar.transparency}
 			>
