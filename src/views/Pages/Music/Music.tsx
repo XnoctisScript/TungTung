@@ -647,10 +647,10 @@ function Music() {
 				<uiscale Scale={scaleFactor} />
 
 				{/* 1. Left Album Cover & Volume Tower */}
-				<Card index={0} page={DashboardPage.Music} theme={theme} size={px(220, 440)} position={new UDim2(0, 0, 1, 0)}>
+				<Card index={0} page={DashboardPage.Music} theme={theme} size={px(220, 330)} position={new UDim2(0, 0, 1, 0)}>
 					<Canvas padding={{ top: 20, left: 20, right: 20, bottom: 20 }}>
 						{/* Album Cover */}
-						<Canvas anchor={new Vector2(0.5, 0)} position={new UDim2(0.5, 0, 0, 4)} size={px(176, 176)}>
+						<Canvas anchor={new Vector2(0.5, 0)} position={new UDim2(0.5, 0, 0, 0)} size={px(164, 164)}>
 							{isPlaying && (
 								<Glow
 									radius={GlowRadius.Size146}
@@ -696,7 +696,7 @@ function Music() {
 							TextSize={15}
 							TextColor3={theme.foreground}
 							TextTruncate="AtEnd"
-							Position={px(0, 200)}
+							Position={px(0, 178)}
 							Size={new UDim2(1, 0, 0, 22)}
 							BackgroundTransparency={1}
 						/>
@@ -707,7 +707,7 @@ function Music() {
 							TextColor3={theme.foreground}
 							TextTransparency={0.45}
 							TextTruncate="AtEnd"
-							Position={px(0, 224)}
+							Position={px(0, 202)}
 							Size={new UDim2(1, 0, 0, 16)}
 							BackgroundTransparency={1}
 						/>
@@ -717,8 +717,8 @@ function Music() {
 							min={0}
 							max={100}
 							initialValue={50}
-							size={new UDim2(1, 0, 0, 38)}
-							position={new UDim2(0, 0, 1, -38)}
+							size={new UDim2(1, 0, 0, 36)}
+							position={new UDim2(0, 0, 1, -36)}
 							radius={10}
 							color={theme.slider.background}
 							accentColor={accent}
