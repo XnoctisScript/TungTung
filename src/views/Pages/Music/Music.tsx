@@ -15,8 +15,8 @@ import { px, scale } from "utils/udim2";
 
 const MUSIC_FOLDER = "_orca/music";
 const META_FILE = `${MUSIC_FOLDER}/meta.json`;
-const ENTRY_HEIGHT = 54;
-const ENTRY_PADDING = 10;
+const ENTRY_HEIGHT = 60;
+const ENTRY_PADDING = 12;
 const LYRIC_HEIGHT = 28;
 
 interface SoundCloudTranscoding {
@@ -713,10 +713,10 @@ function Music() {
 					index={1}
 					page={DashboardPage.Music}
 					theme={theme}
-					size={px(400, 132)}
-					position={new UDim2(0, 244, 1, -320 - 20)}
+					size={px(440, 136)}
+					position={new UDim2(0, 244, 1, -370 - 20)}
 				>
-					<Canvas padding={{ top: 20, left: 24, right: 24, bottom: 18 }}>
+					<Canvas padding={{ top: 22, left: 26, right: 26, bottom: 20 }}>
 						{/* Clickable Progress Bar */}
 						<frame
 							Active
@@ -783,7 +783,7 @@ function Music() {
 							<BrightButton
 								onActivate={() => setIsShuffled(!isShuffled)}
 								size={px(46, 46)}
-								position={px(10, 1)}
+								position={px(20, 1)}
 								radius={23}
 								color={isShuffled ? theme.highlight.jumpHeight : theme.background}
 								transparency={isShuffled ? 0.75 : 1}
@@ -801,7 +801,7 @@ function Music() {
 							<BrightButton
 								onActivate={() => skipTrack(-1)}
 								size={px(46, 46)}
-								position={px(76, 1)}
+								position={px(92, 1)}
 								radius={23}
 								color={theme.background}
 								transparency={1}
@@ -829,8 +829,8 @@ function Music() {
 							</BrightButton>
 							<BrightButton
 								onActivate={togglePlay}
-								size={px(52, 48)}
-								position={px(150, 0)}
+								size={px(54, 48)}
+								position={px(167, 0)}
 								radius={24}
 								color={isPlaying ? accent : theme.foreground}
 								transparency={0}
@@ -870,7 +870,7 @@ function Music() {
 							<BrightButton
 								onActivate={() => skipTrack(1)}
 								size={px(46, 46)}
-								position={px(230, 1)}
+								position={px(250, 1)}
 								radius={23}
 								color={theme.background}
 								transparency={1}
@@ -898,7 +898,7 @@ function Music() {
 							<BrightButton
 								onActivate={() => setIsLooped(!isLooped)}
 								size={px(46, 46)}
-								position={px(296, 1)}
+								position={px(322, 1)}
 								radius={23}
 								color={isLooped ? accent : theme.background}
 								transparency={isLooped ? 0.75 : 1}
@@ -922,12 +922,12 @@ function Music() {
 					index={2}
 					page={DashboardPage.Music}
 					theme={theme}
-					size={px(400, 320)}
+					size={px(440, 370)}
 					position={new UDim2(0, 244, 1, 0)}
 				>
-					<Canvas padding={{ top: 20, left: 22, right: 22, bottom: 20 }}>
+					<Canvas padding={{ top: 24, left: 24, right: 24, bottom: 24 }}>
 						{/* Search + Tab switch */}
-						<Canvas size={new UDim2(1, -104, 0, 42)}>
+						<Canvas size={new UDim2(1, -110, 0, 44)}>
 							<Fill
 								color={theme.button.background}
 								transparency={0.35}
@@ -938,12 +938,12 @@ function Music() {
 								PlaceholderText="Search SoundCloud..."
 								PlaceholderColor3={theme.foreground}
 								Font="GothamBold"
-								TextSize={13}
+								TextSize={14}
 								TextColor3={theme.foreground}
 								TextXAlignment="Left"
 								ClearTextOnFocus={false}
-								Size={new UDim2(1, -24, 1, 0)}
-								Position={px(12, 0)}
+								Size={new UDim2(1, -28, 1, 0)}
+								Position={px(14, 0)}
 								BackgroundTransparency={1}
 								Change={{
 									Text: (rbx) => setQuery(rbx.Text),
@@ -959,8 +959,8 @@ function Music() {
 						</Canvas>
 						<BrightButton
 							onActivate={() => runSearch()}
-							size={px(42, 42)}
-							position={new UDim2(1, -94, 0, 0)}
+							size={px(44, 44)}
+							position={new UDim2(1, -98, 0, 0)}
 							radius={12}
 							color={accent}
 							transparency={0}
@@ -976,8 +976,8 @@ function Music() {
 						</BrightButton>
 						<BrightButton
 							onActivate={() => setBrowserTab(browserTab === "search" ? "queue" : "search")}
-							size={px(42, 42)}
-							position={new UDim2(1, -42, 0, 0)}
+							size={px(44, 44)}
+							position={new UDim2(1, -44, 0, 0)}
 							radius={12}
 							color={browserTab === "queue" ? theme.foreground : theme.button.background}
 							transparency={browserTab === "queue" ? 0 : 0.35}
@@ -1003,7 +1003,7 @@ function Music() {
 								TextWrapped
 								TextXAlignment="Left"
 								TextYAlignment="Top"
-								Position={px(0, 62)}
+								Position={px(0, 68)}
 								Size={new UDim2(1, 0, 0, 40)}
 								BackgroundTransparency={1}
 							/>
@@ -1011,8 +1011,8 @@ function Music() {
 
 						{/* Track list */}
 						<scrollingframe
-							Position={px(0, 56)}
-							Size={new UDim2(1, 0, 1, -56)}
+							Position={px(0, 62)}
+							Size={new UDim2(1, 0, 1, -62)}
 							CanvasSize={px(0, displayedList.size() * (ENTRY_HEIGHT + ENTRY_PADDING))}
 							BackgroundTransparency={1}
 							BorderSizePixel={0}
@@ -1038,20 +1038,20 @@ function Music() {
 											TextColor3={theme.foreground}
 											TextXAlignment="Left"
 											TextTruncate="AtEnd"
-											Position={px(14, 8)}
-											Size={new UDim2(1, -28, 0, 18)}
+											Position={px(16, 10)}
+											Size={new UDim2(1, -32, 0, 20)}
 											BackgroundTransparency={1}
 										/>
 										<textlabel
 											Text={`${track.artist} • ${track.durationText}`}
 											Font="Gotham"
-											TextSize={11}
+											TextSize={12}
 											TextColor3={theme.foreground}
 											TextTransparency={0.4}
 											TextXAlignment="Left"
 											TextTruncate="AtEnd"
-											Position={px(14, 28)}
-											Size={new UDim2(1, -28, 0, 16)}
+											Position={px(16, 32)}
+											Size={new UDim2(1, -32, 0, 16)}
 											BackgroundTransparency={1}
 										/>
 									</BrightButton>
