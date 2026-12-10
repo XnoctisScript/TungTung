@@ -116,7 +116,7 @@ function SliderComponent(props: {
 	const accent = theme.highlight[props.jobName];
 
 	const buttonBackground = useSpring(
-		binding || job.active
+		binding
 			? accent
 			: hovered
 			? theme.button.backgroundHovered ?? theme.button.background.Lerp(accent, 0.1)
@@ -124,7 +124,7 @@ function SliderComponent(props: {
 		{},
 	);
 	const buttonForeground = useSpring(
-		(binding || job.active) && theme.button.foregroundAccent ? theme.button.foregroundAccent : theme.foreground,
+		binding && theme.button.foregroundAccent ? theme.button.foregroundAccent : theme.foreground,
 		{},
 	);
 
@@ -180,7 +180,7 @@ function SliderComponent(props: {
 						TextYAlignment="Center"
 						TextTruncate="AtEnd"
 						TextTransparency={useSpring(
-							binding || job.active
+							binding
 								? 0
 								: hovered
 								? theme.button.foregroundTransparency - 0.25
