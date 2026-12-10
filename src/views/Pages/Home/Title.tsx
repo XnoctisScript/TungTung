@@ -22,7 +22,7 @@ function Title() {
 			page={DashboardPage.Home}
 			theme={theme}
 			size={px(326, 184)}
-			position={new UDim2(0, 0, 1, -284 - 36)}
+			position={new UDim2(0, 0, 1, -292 - 36)}
 		>
 			{/* Whale */}
 			<ParallaxImage

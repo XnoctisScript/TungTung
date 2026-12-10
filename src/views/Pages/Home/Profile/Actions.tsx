@@ -9,18 +9,18 @@ import { px } from "utils/udim2";
 function Actions() {
 	const theme = useTheme("home").profile;
 	return (
-		<Canvas position={px(193, 210)} size={px(85, 50)} clipsDescendants>
+		<Canvas position={px(193, 210)} size={px(85, 58)} clipsDescendants>
 			<ActionButton
 				action="freecam"
 				hint="<font face='GothamBlack'>Set freecam</font>, use Q & E to move vertically"
 				theme={theme}
 				image="rbxassetid://8992253933"
-				position={px(0, -8)}
-				size={px(85, 58)}
+				position={px(0, -4)}
+				size={px(85, 62)}
 				canDeactivate
 				borderEnabled={false}
 			/>
-			<Canvas position={px(0, -8)} size={px(85, 58)}>
+			<Canvas position={px(0, -8)} size={px(85, 66)}>
 				{(theme.slider.outlined || theme.button.outlined) && (
 					<Border color={theme.slider.foreground} radius={8} transparency={0.8} />
 				)}

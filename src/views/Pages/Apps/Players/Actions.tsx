@@ -39,13 +39,14 @@ function Actions() {
 				canDeactivate
 			/>
 
-			{/* Tool kill */}
+			{/* ESP highlight */}
 			<ActionButton
 				action="kill"
-				hint="<font face='GothamBlack'>Kill</font> this player with a tool handle"
+				hint="<font face='GothamBlack'>ESP</font> highlight this player"
 				theme={theme}
-				image="rbxassetid://8992042471"
+				image="rbxassetid://10723346959"
 				position={px(145, 0)}
+				canDeactivate
 			/>
 
 			{/* Spectate player */}
