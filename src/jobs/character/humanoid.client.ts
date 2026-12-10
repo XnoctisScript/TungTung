@@ -33,14 +33,29 @@ async function main() {
 	});
 
 	RunService.Heartbeat.Connect((deltaTime) => {
-		if (!walkSpeedJob.active || !humanoid || !rootPart) {
+		if (!walkSpeedJob.active) {
 			return;
 		}
-		const moveDir = humanoid.MoveDirection;
+		const character = player.Character;
+		if (!character) {
+			return;
+		}
+		const activeHumanoid = humanoid?.Parent === character ? humanoid : character.FindFirstChildWhichIsA("Humanoid");
+		const activeRoot =
+			rootPart?.Parent === character
+				? rootPart
+				: ((character.FindFirstChild("HumanoidRootPart") as BasePart | undefined) ?? character.PrimaryPart);
+		if (!activeHumanoid || !activeRoot) {
+			return;
+		}
+		humanoid = activeHumanoid;
+		rootPart = activeRoot;
+
+		const moveDir = activeHumanoid.MoveDirection;
 		if (moveDir.Magnitude > 0) {
-			const extraSpeed = math.max(0, walkSpeedJob.value - humanoid.WalkSpeed);
+			const extraSpeed = math.max(0, walkSpeedJob.value - activeHumanoid.WalkSpeed);
 			if (extraSpeed > 0) {
-				rootPart.CFrame = rootPart.CFrame.add(moveDir.Unit.mul(extraSpeed * deltaTime));
+				activeRoot.CFrame = activeRoot.CFrame.add(moveDir.Unit.mul(extraSpeed * deltaTime));
 			}
 		}
 	});
