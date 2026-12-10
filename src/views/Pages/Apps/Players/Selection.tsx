@@ -73,7 +73,7 @@ function Selection() {
 	}, [players, playerSelected]);
 
 	return (
-		<Canvas size={px(326, 280)} position={px(0, 368)} padding={{ left: 24, right: 24, top: 8 }} clipsDescendants>
+		<Canvas size={px(326, 340)} position={px(0, 300)} padding={{ left: 24, right: 24, top: 8 }} clipsDescendants>
 			<scrollingframe
 				Size={scale(1, 1)}
 				CanvasSize={px(0, sortedPlayers.size() * (ENTRY_HEIGHT + PADDING) + PADDING)}

@@ -2,13 +2,23 @@ import Roact from "@rbxts/roact";
 import { hooked } from "@rbxts/roact-hooked";
 import ActionButton from "components/ActionButton";
 import Canvas from "components/Canvas";
+import Card from "components/Card";
 import { useTheme } from "hooks/use-theme";
-import { px } from "utils/udim2";
+import { DashboardPage } from "store/models/dashboard.model";
+import { px, scale } from "utils/udim2";
 
 function Actions() {
 	const theme = useTheme("apps").players;
 	return (
-		<Canvas anchor={new Vector2(0.5, 0)} size={px(278, 49)} position={new UDim2(0.5, 0, 0, 304)}>
+		<Card
+			index={2}
+			page={DashboardPage.Apps}
+			theme={theme}
+			size={px(326, 97)}
+			position={scale(1, 1)}
+			anchor={new Vector2(1, 1)}
+		>
+			<Canvas anchor={new Vector2(0.5, 0.5)} size={px(278, 49)} position={scale(0.5, 0.5)}>
 			{/* Teleport to */}
 			<ActionButton
 				action="teleport"
@@ -47,7 +57,8 @@ function Actions() {
 				position={px(217, 0)}
 				canDeactivate
 			/>
-		</Canvas>
+			</Canvas>
+		</Card>
 	);
 }
 
