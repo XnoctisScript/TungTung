@@ -30,7 +30,14 @@ function MusicWidget() {
 	}, []);
 
 	return (
-		<Card index={4} page={DashboardPage.Home} theme={theme} size={px(220, 268)} position={new UDim2(0, 748, 1, 0)}>
+		<Card
+			index={4}
+			page={DashboardPage.Home}
+			theme={theme}
+			size={px(220, 268)}
+			position={scale(1, 1)}
+			anchor={new Vector2(1, 1)}
+		>
 			<Canvas padding={{ top: 20, left: 20, right: 20, bottom: 20 }}>
 				{/* Album Cover */}
 				<Canvas anchor={new Vector2(0.5, 0)} position={new UDim2(0.5, 0, 0, 0)} size={px(176, 176)}>

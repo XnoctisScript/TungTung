@@ -13,14 +13,19 @@ function Home() {
 	const scaleFactor = useScale();
 
 	return (
-		<Canvas position={scale(0, 1)} anchor={new Vector2(0, 1)}>
-			<uiscale Scale={scaleFactor} />
-			<Title />
-			<Server />
-			<FriendActivity />
-			<Profile />
-			<MusicWidget />
-		</Canvas>
+		<>
+			<Canvas position={scale(0, 1)} anchor={new Vector2(0, 1)}>
+				<uiscale Scale={scaleFactor} />
+				<Title />
+				<Server />
+				<FriendActivity />
+				<Profile />
+			</Canvas>
+			<Canvas position={scale(1, 1)} anchor={new Vector2(1, 1)}>
+				<uiscale Scale={scaleFactor} />
+				<MusicWidget />
+			</Canvas>
+		</>
 	);
 }
 
