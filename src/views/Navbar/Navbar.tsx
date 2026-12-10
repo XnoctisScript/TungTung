@@ -24,6 +24,7 @@ function Navbar() {
 	const isOpen = useAppSelector((state) => state.dashboard.isOpen);
 
 	const alpha = useSpring(PAGE_TO_INDEX[page] / TAB_COUNT, { frequency: 3.9, dampingRatio: 0.76 });
+	const musicAccentAlpha = useSpring(page === DashboardPage.Music ? 1 : 0, { frequency: 4.5, dampingRatio: 0.8 });
 
 	return (
 		<frame
@@ -47,6 +48,33 @@ function Navbar() {
 				sequenceColor={alpha.map((a) => getColorInSequence(theme.accentGradient.color, a + 0.5 / TAB_COUNT))}
 			/>
 
+			{/* Raised center dome for Music tab */}
+			<frame
+				Size={px(88, 16)}
+				Position={new UDim2(0.5, 0, 0, -16)}
+				AnchorPoint={new Vector2(0.5, 0)}
+				BackgroundTransparency={1}
+				ClipsDescendants
+			>
+				<frame
+					Size={px(86, 86)}
+					Position={new UDim2(0.5, 0, 0, 2)}
+					AnchorPoint={new Vector2(0.5, 0)}
+					BackgroundColor3={theme.background}
+					BackgroundTransparency={theme.transparency}
+					BorderSizePixel={0}
+				>
+					<uicorner CornerRadius={new UDim(1, 0)} />
+					{theme.backgroundGradient && (
+						<uigradient
+							Color={theme.backgroundGradient.color}
+							Transparency={theme.backgroundGradient.transparency}
+							Rotation={theme.backgroundGradient.rotation}
+						/>
+					)}
+				</frame>
+			</frame>
+
 			{/* Body */}
 			<Fill
 				color={theme.background}
@@ -55,7 +83,7 @@ function Navbar() {
 				transparency={theme.transparency}
 			/>
 
-			{/* Accent */}
+			{/* Accent (hidden behind center Music circle when Music is active) */}
 			<Canvas
 				size={px(TAB_WIDTH, 56)}
 				position={alpha.map((a) => scale(math.round(a * 960) / 960, 0))}
@@ -65,6 +93,7 @@ function Navbar() {
 					Size={NAVBAR_SIZE}
 					Position={alpha.map((a) => scale(-TAB_COUNT * (math.round(a * 960) / 960), 0))}
 					BackgroundColor3={hex("#FFFFFF")}
+					BackgroundTransparency={musicAccentAlpha}
 					BorderSizePixel={0}
 				>
 					<uigradient
