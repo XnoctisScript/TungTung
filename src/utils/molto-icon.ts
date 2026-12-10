@@ -18,7 +18,7 @@ const FLUENT_PRELOAD = [
 	"script-24-filled",
 	"music-note-2-24-filled",
 	"settings-24-filled",
-	"camera-24-filled",
+	"video-24-filled",
 	"arrow-swap-24-filled",
 	"arrow-sync-24-filled",
 	"location-24-filled",

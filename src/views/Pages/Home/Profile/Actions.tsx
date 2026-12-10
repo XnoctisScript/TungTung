@@ -9,7 +9,7 @@ import { px } from "utils/udim2";
 
 function Actions() {
 	const theme = useTheme("home").profile;
-	const freecamIcon = useMoltoIcon("camera-24-filled", "rbxassetid://8992253933", "fluent");
+	const freecamIcon = useMoltoIcon("video-24-filled", "rbxassetid://8992253933", "fluent");
 	return (
 		<Canvas position={px(193, 210)} size={px(85, 58)} clipsDescendants>
 			<ActionButton
