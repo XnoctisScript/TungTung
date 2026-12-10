@@ -1,5 +1,6 @@
 import Roact from "@rbxts/roact";
-import { hooked, useBinding, useState } from "@rbxts/roact-hooked";
+import { hooked, useBinding, useEffect, useState } from "@rbxts/roact-hooked";
+import { UserInputService } from "@rbxts/services";
 import Border from "components/Border";
 import BrightButton from "components/BrightButton";
 import BrightSlider from "components/BrightSlider";
@@ -9,9 +10,16 @@ import { useAppDispatch, useAppSelector } from "hooks/common/rodux-hooks";
 import { useSpring } from "hooks/common/use-spring";
 import { useTheme } from "hooks/use-theme";
 import { clearHint, setHint } from "store/actions/dashboard.action";
-import { setJobActive, setJobValue } from "store/actions/jobs.action";
+import { setJobValue } from "store/actions/jobs.action";
+import { removeShortcut, setShortcut } from "store/actions/options.action";
 import { JobsWithValue } from "store/models/jobs.model";
-import { px, scale } from "utils/udim2";
+import { px } from "utils/udim2";
+
+const JOB_TO_SHORTCUT: Record<keyof JobsWithValue<number>, string> = {
+	flight: "toggleFlight",
+	walkSpeed: "setSpeed",
+	jumpHeight: "setJumpHeight",
+};
 
 const SPRING_OPTIONS: SpringOptions = {
 	frequency: 5,
@@ -66,13 +74,49 @@ function SliderComponent(props: {
 	const dispatch = useAppDispatch();
 
 	const job = useAppSelector((state) => state.jobs[props.jobName]);
+	const shortcutAction = JOB_TO_SHORTCUT[props.jobName];
+	const shortcut = useAppSelector((state) => state.options.shortcuts[shortcutAction]);
+	const shortcutEnum = Enum.KeyCode.GetEnumItems().find((item) => item.Value === shortcut);
 	const [value, setValue] = useBinding(job.value); // Update for animation
 	const [hovered, setHovered] = useState(false);
+	const [binding, setBinding] = useState(false);
+
+	useEffect(() => {
+		if (!binding) {
+			return;
+		}
+		const handle = UserInputService.InputBegan.Connect((input, gameProcessed) => {
+			if (gameProcessed) {
+				return;
+			}
+			if (input.UserInputType === Enum.UserInputType.MouseButton1) {
+				setBinding(false);
+				return;
+			}
+			switch (input.KeyCode) {
+				case Enum.KeyCode.Unknown:
+					break;
+				case Enum.KeyCode.Escape:
+				case Enum.KeyCode.Backspace:
+					dispatch(removeShortcut(shortcutAction));
+					setBinding(false);
+					break;
+				case Enum.KeyCode.Return:
+					setBinding(false);
+					break;
+				default:
+					dispatch(setShortcut(shortcutAction, input.KeyCode.Value));
+					setBinding(false);
+					break;
+			}
+		});
+		return () => handle.Disconnect();
+	}, [binding, shortcutAction]);
 
 	const accent = theme.highlight[props.jobName];
 
 	const buttonBackground = useSpring(
-		job.active
+		binding || job.active
 			? accent
 			: hovered
 			? theme.button.backgroundHovered ?? theme.button.background.Lerp(accent, 0.1)
@@ -80,7 +124,7 @@ function SliderComponent(props: {
 		{},
 	);
 	const buttonForeground = useSpring(
-		job.active && theme.button.foregroundAccent ? theme.button.foregroundAccent : theme.foreground,
+		(binding || job.active) && theme.button.foregroundAccent ? theme.button.foregroundAccent : theme.foreground,
 		{},
 	);
 
@@ -106,10 +150,10 @@ function SliderComponent(props: {
 				/>
 			</Canvas>
 
-			{/* Right: Toggle Button (left corners clipped flat at x=193) */}
+			{/* Right: Keybind (left corners clipped flat at x=193) */}
 			<Canvas size={px(85, 49)} position={px(193, 0)} clipsDescendants>
 				<BrightButton
-					onActivate={() => dispatch(setJobActive(props.jobName, !job.active))}
+					onActivate={() => setBinding(!binding)}
 					onHover={(hovered) => {
 						if (hovered) {
 							setHovered(true);
@@ -129,13 +173,14 @@ function SliderComponent(props: {
 				>
 					<textlabel
 						Font="GothamBold"
-						Text={props.display}
-						TextSize={15}
+						Text={binding ? "..." : shortcutEnum ? shortcutEnum.Name : "Bind"}
+						TextSize={14}
 						TextColor3={buttonForeground}
 						TextXAlignment="Center"
 						TextYAlignment="Center"
+						TextTruncate="AtEnd"
 						TextTransparency={useSpring(
-							job.active
+							binding || job.active
 								? 0
 								: hovered
 								? theme.button.foregroundTransparency - 0.25
