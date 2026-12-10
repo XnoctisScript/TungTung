@@ -15,8 +15,8 @@ import { px, scale } from "utils/udim2";
 
 const MUSIC_FOLDER = "_orca/music";
 const META_FILE = `${MUSIC_FOLDER}/meta.json`;
-const ENTRY_HEIGHT = 48;
-const ENTRY_PADDING = 8;
+const ENTRY_HEIGHT = 54;
+const ENTRY_PADDING = 10;
 const LYRIC_HEIGHT = 28;
 
 interface SoundCloudTranscoding {
@@ -713,10 +713,10 @@ function Music() {
 					index={1}
 					page={DashboardPage.Music}
 					theme={theme}
-					size={px(380, 120)}
-					position={new UDim2(0, 240, 1, -300 - 20)}
+					size={px(400, 132)}
+					position={new UDim2(0, 244, 1, -320 - 20)}
 				>
-					<Canvas padding={{ top: 16, left: 20, right: 20, bottom: 16 }}>
+					<Canvas padding={{ top: 20, left: 24, right: 24, bottom: 18 }}>
 						{/* Clickable Progress Bar */}
 						<frame
 							Active
@@ -762,7 +762,7 @@ function Music() {
 							TextColor3={theme.foreground}
 							TextTransparency={0.45}
 							TextXAlignment="Left"
-							Position={px(0, 18)}
+							Position={px(0, 20)}
 							Size={px(60, 14)}
 							BackgroundTransparency={1}
 						/>
@@ -773,28 +773,26 @@ function Music() {
 							TextColor3={theme.foreground}
 							TextTransparency={0.45}
 							TextXAlignment="Right"
-							Position={new UDim2(1, -60, 0, 18)}
+							Position={new UDim2(1, -60, 0, 20)}
 							Size={px(60, 14)}
 							BackgroundTransparency={1}
 						/>
 
-						{/* Transport Row */}
-						<Canvas position={px(0, 42)} size={new UDim2(1, 0, 0, 44)}>
+						{/* Clean borderless Transport Row */}
+						<Canvas position={px(0, 44)} size={new UDim2(1, 0, 0, 48)}>
 							<BrightButton
 								onActivate={() => setIsShuffled(!isShuffled)}
-								size={px(54, 40)}
-								position={px(0, 2)}
-								radius={10}
-								color={isShuffled ? theme.highlight.jumpHeight : theme.button.background}
-								borderEnabled={theme.button.outlined}
-								borderColor={theme.button.foreground}
-								transparency={theme.button.backgroundTransparency}
+								size={px(46, 46)}
+								position={px(10, 1)}
+								radius={23}
+								color={isShuffled ? theme.highlight.jumpHeight : theme.background}
+								transparency={isShuffled ? 0.75 : 1}
 							>
 								<imagelabel
 									Image="rbxassetid://10734953451"
-									ImageColor3={theme.foreground}
-									ImageTransparency={isShuffled ? 0 : 0.35}
-									Size={px(20, 20)}
+									ImageColor3={isShuffled ? theme.highlight.jumpHeight : theme.foreground}
+									ImageTransparency={isShuffled ? 0 : 0.45}
+									Size={px(22, 22)}
 									Position={scale(0.5, 0.5)}
 									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
@@ -802,17 +800,15 @@ function Music() {
 							</BrightButton>
 							<BrightButton
 								onActivate={() => skipTrack(-1)}
-								size={px(54, 40)}
-								position={px(64, 2)}
-								radius={10}
-								color={theme.button.background}
-								borderEnabled={theme.button.outlined}
-								borderColor={theme.button.foreground}
-								transparency={theme.button.backgroundTransparency}
+								size={px(46, 46)}
+								position={px(76, 1)}
+								radius={23}
+								color={theme.background}
+								transparency={1}
 							>
-								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(20, 18)}>
+								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(22, 20)}>
 									<frame
-										Size={px(3, 14)}
+										Size={px(3, 15)}
 										Position={px(1, 2)}
 										BackgroundColor3={theme.foreground}
 										BorderSizePixel={0}
@@ -825,7 +821,7 @@ function Music() {
 										ImageRectSize={new Vector2(36, 36)}
 										ImageColor3={theme.foreground}
 										Rotation={180}
-										Size={px(18, 18)}
+										Size={px(20, 20)}
 										Position={px(4, 0)}
 										BackgroundTransparency={1}
 									/>
@@ -833,9 +829,9 @@ function Music() {
 							</BrightButton>
 							<BrightButton
 								onActivate={togglePlay}
-								size={px(84, 44)}
-								position={px(128, 0)}
-								radius={14}
+								size={px(52, 48)}
+								position={px(150, 0)}
+								radius={24}
 								color={isPlaying ? accent : theme.foreground}
 								transparency={0}
 							>
@@ -864,7 +860,7 @@ function Music() {
 										ImageRectOffset={new Vector2(764, 244)}
 										ImageRectSize={new Vector2(36, 36)}
 										ImageColor3={theme.background}
-										Size={px(24, 24)}
+										Size={px(26, 26)}
 										Position={scale(0.5, 0.5)}
 										AnchorPoint={new Vector2(0.5, 0.5)}
 										BackgroundTransparency={1}
@@ -873,27 +869,25 @@ function Music() {
 							</BrightButton>
 							<BrightButton
 								onActivate={() => skipTrack(1)}
-								size={px(54, 40)}
-								position={px(222, 2)}
-								radius={10}
-								color={theme.button.background}
-								borderEnabled={theme.button.outlined}
-								borderColor={theme.button.foreground}
-								transparency={theme.button.backgroundTransparency}
+								size={px(46, 46)}
+								position={px(230, 1)}
+								radius={23}
+								color={theme.background}
+								transparency={1}
 							>
-								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(20, 18)}>
+								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(22, 20)}>
 									<imagelabel
 										Image="rbxassetid://3926307971"
 										ImageRectOffset={new Vector2(764, 244)}
 										ImageRectSize={new Vector2(36, 36)}
 										ImageColor3={theme.foreground}
-										Size={px(18, 18)}
+										Size={px(20, 20)}
 										Position={px(-2, 0)}
 										BackgroundTransparency={1}
 									/>
 									<frame
-										Size={px(3, 14)}
-										Position={px(16, 2)}
+										Size={px(3, 15)}
+										Position={px(17, 2)}
 										BackgroundColor3={theme.foreground}
 										BorderSizePixel={0}
 									>
@@ -903,19 +897,17 @@ function Music() {
 							</BrightButton>
 							<BrightButton
 								onActivate={() => setIsLooped(!isLooped)}
-								size={px(54, 40)}
-								position={px(286, 2)}
-								radius={10}
-								color={isLooped ? accent : theme.button.background}
-								borderEnabled={theme.button.outlined}
-								borderColor={theme.button.foreground}
-								transparency={theme.button.backgroundTransparency}
+								size={px(46, 46)}
+								position={px(296, 1)}
+								radius={23}
+								color={isLooped ? accent : theme.background}
+								transparency={isLooped ? 0.75 : 1}
 							>
 								<imagelabel
 									Image={isLooped ? "rbxassetid://10734933826" : "rbxassetid://10734933966"}
-									ImageColor3={theme.foreground}
-									ImageTransparency={isLooped ? 0 : 0.35}
-									Size={px(20, 20)}
+									ImageColor3={isLooped ? accent : theme.foreground}
+									ImageTransparency={isLooped ? 0 : 0.45}
+									Size={px(22, 22)}
 									Position={scale(0.5, 0.5)}
 									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
@@ -930,20 +922,17 @@ function Music() {
 					index={2}
 					page={DashboardPage.Music}
 					theme={theme}
-					size={px(380, 300)}
-					position={new UDim2(0, 240, 1, 0)}
+					size={px(400, 320)}
+					position={new UDim2(0, 244, 1, 0)}
 				>
-					<Canvas padding={{ top: 18, left: 20, right: 20, bottom: 18 }}>
+					<Canvas padding={{ top: 20, left: 22, right: 22, bottom: 20 }}>
 						{/* Search + Tab switch */}
-						<Canvas size={new UDim2(1, -96, 0, 38)}>
+						<Canvas size={new UDim2(1, -104, 0, 42)}>
 							<Fill
 								color={theme.button.background}
-								transparency={theme.button.backgroundTransparency}
-								radius={10}
+								transparency={0.35}
+								radius={12}
 							/>
-							{theme.button.outlined && (
-								<Border color={theme.button.foreground} radius={10} transparency={0.8} />
-							)}
 							<textbox
 								Text={query}
 								PlaceholderText="Search SoundCloud..."
@@ -953,8 +942,8 @@ function Music() {
 								TextColor3={theme.foreground}
 								TextXAlignment="Left"
 								ClearTextOnFocus={false}
-								Size={new UDim2(1, -20, 1, 0)}
-								Position={px(10, 0)}
+								Size={new UDim2(1, -24, 1, 0)}
+								Position={px(12, 0)}
 								BackgroundTransparency={1}
 								Change={{
 									Text: (rbx) => setQuery(rbx.Text),
@@ -970,16 +959,16 @@ function Music() {
 						</Canvas>
 						<BrightButton
 							onActivate={() => runSearch()}
-							size={px(40, 38)}
-							position={new UDim2(1, -88, 0, 0)}
-							radius={10}
+							size={px(42, 42)}
+							position={new UDim2(1, -94, 0, 0)}
+							radius={12}
 							color={accent}
 							transparency={0}
 						>
 							<imagelabel
 								Image="rbxassetid://10734943674"
 								ImageColor3={theme.foreground}
-								Size={px(18, 18)}
+								Size={px(20, 20)}
 								Position={scale(0.5, 0.5)}
 								AnchorPoint={new Vector2(0.5, 0.5)}
 								BackgroundTransparency={1}
@@ -987,18 +976,16 @@ function Music() {
 						</BrightButton>
 						<BrightButton
 							onActivate={() => setBrowserTab(browserTab === "search" ? "queue" : "search")}
-							size={px(40, 38)}
-							position={new UDim2(1, -40, 0, 0)}
-							radius={10}
+							size={px(42, 42)}
+							position={new UDim2(1, -42, 0, 0)}
+							radius={12}
 							color={browserTab === "queue" ? theme.foreground : theme.button.background}
-							borderEnabled={theme.button.outlined}
-							borderColor={theme.button.foreground}
-							transparency={theme.button.backgroundTransparency}
+							transparency={browserTab === "queue" ? 0 : 0.35}
 						>
 							<imagelabel
 								Image="rbxassetid://10723427081"
 								ImageColor3={browserTab === "queue" ? theme.background : theme.foreground}
-								Size={px(18, 18)}
+								Size={px(20, 20)}
 								Position={scale(0.5, 0.5)}
 								AnchorPoint={new Vector2(0.5, 0.5)}
 								BackgroundTransparency={1}
@@ -1016,7 +1003,7 @@ function Music() {
 								TextWrapped
 								TextXAlignment="Left"
 								TextYAlignment="Top"
-								Position={px(0, 56)}
+								Position={px(0, 62)}
 								Size={new UDim2(1, 0, 0, 40)}
 								BackgroundTransparency={1}
 							/>
@@ -1024,8 +1011,8 @@ function Music() {
 
 						{/* Track list */}
 						<scrollingframe
-							Position={px(0, 50)}
-							Size={new UDim2(1, 0, 1, -50)}
+							Position={px(0, 56)}
+							Size={new UDim2(1, 0, 1, -56)}
 							CanvasSize={px(0, displayedList.size() * (ENTRY_HEIGHT + ENTRY_PADDING))}
 							BackgroundTransparency={1}
 							BorderSizePixel={0}
@@ -1040,21 +1027,19 @@ function Music() {
 										onActivate={() => playTrack(track)}
 										size={new UDim2(1, 0, 0, ENTRY_HEIGHT)}
 										position={px(0, index * (ENTRY_HEIGHT + ENTRY_PADDING))}
-										radius={10}
+										radius={12}
 										color={isCurrent ? accent : theme.button.background}
-										borderEnabled={theme.button.outlined}
-										borderColor={theme.button.foreground}
-										transparency={isCurrent ? 0.25 : theme.button.backgroundTransparency}
+										transparency={isCurrent ? 0.2 : 0.45}
 									>
 										<textlabel
 											Text={track.title}
 											Font="GothamBold"
-											TextSize={13}
+											TextSize={14}
 											TextColor3={theme.foreground}
 											TextXAlignment="Left"
 											TextTruncate="AtEnd"
-											Position={px(12, 6)}
-											Size={new UDim2(1, -24, 0, 18)}
+											Position={px(14, 8)}
+											Size={new UDim2(1, -28, 0, 18)}
 											BackgroundTransparency={1}
 										/>
 										<textlabel
@@ -1065,8 +1050,8 @@ function Music() {
 											TextTransparency={0.4}
 											TextXAlignment="Left"
 											TextTruncate="AtEnd"
-											Position={px(12, 25)}
-											Size={new UDim2(1, -24, 0, 16)}
+											Position={px(14, 28)}
+											Size={new UDim2(1, -28, 0, 16)}
 											BackgroundTransparency={1}
 										/>
 									</BrightButton>
