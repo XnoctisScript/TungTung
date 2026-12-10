@@ -365,8 +365,8 @@ local PlayerState = {} do
 		cameraFieldOfView = Camera.FieldOfView
 		Camera.FieldOfView = 70
 
-		-- cameraType = Camera.CameraType
-		-- Camera.CameraType = Enum.CameraType.Custom
+		cameraType = Camera.CameraType
+		Camera.CameraType = Enum.CameraType.Scriptable
 
 		cameraCFrame = Camera.CFrame
 		cameraFocus = Camera.Focus
@@ -395,8 +395,8 @@ local PlayerState = {} do
 		Camera.FieldOfView = cameraFieldOfView
 		cameraFieldOfView = nil
 
-		-- Camera.CameraType = cameraType
-		-- cameraType = nil
+		Camera.CameraType = cameraType
+		cameraType = nil
 
 		Camera.CFrame = cameraCFrame
 		cameraCFrame = nil
@@ -423,7 +423,7 @@ local function StartFreecam()
 	fovSpring:Reset(0)
 
 	PlayerState.Push()
-	RunService:BindToRenderStep(FREECAM_RENDER_ID, Enum.RenderPriority.Camera.Value + 1, StepFreecam)
+	RunService:BindToRenderStep(FREECAM_RENDER_ID, Enum.RenderPriority.Last.Value, StepFreecam)
 	Input.StartCapture()
 end
 

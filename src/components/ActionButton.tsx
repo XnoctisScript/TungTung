@@ -7,7 +7,7 @@ import { clearHint, setHint } from "store/actions/dashboard.action";
 import { setJobActive } from "store/actions/jobs.action";
 import { JobsState } from "store/models/jobs.model";
 import { Theme } from "themes/theme.interface";
-import { px } from "utils/udim2";
+import { px, scale } from "utils/udim2";
 
 interface Props {
 	action: keyof JobsState;
@@ -15,11 +15,12 @@ interface Props {
 	theme: Theme["home"]["profile"] | Theme["apps"]["players"];
 	image: string;
 	position: UDim2;
+	size?: UDim2;
 	canDeactivate?: boolean;
 	borderEnabled?: boolean;
 }
 
-function ActionButton({ action, hint, theme, image, position, canDeactivate, borderEnabled }: Props) {
+function ActionButton({ action, hint, theme, image, position, size = px(61, 49), canDeactivate, borderEnabled }: Props) {
 	const dispatch = useAppDispatch();
 	const active = useAppSelector((state) => state.jobs[action].active);
 
@@ -61,7 +62,7 @@ function ActionButton({ action, hint, theme, image, position, canDeactivate, bor
 					dispatch(clearHint());
 				}
 			}}
-			size={px(61, 49)}
+			size={size}
 			position={position}
 			radius={8}
 			color={background}
@@ -81,7 +82,8 @@ function ActionButton({ action, hint, theme, image, position, canDeactivate, bor
 					{},
 				)}
 				Size={px(36, 36)}
-				Position={px(12, 6)}
+				Position={scale(0.5, 0.5)}
+				AnchorPoint={new Vector2(0.5, 0.5)}
 				BackgroundTransparency={1}
 			/>
 		</BrightButton>
