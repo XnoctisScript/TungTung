@@ -44,7 +44,7 @@ interface SearchTrack {
 	durationText: string;
 	transcoding: SoundCloudTranscoding;
 	trackAuth: string;
-	ext: "mp3" | "m4a";
+	ext: "mp3";
 }
 
 function httpGetRaw(url: string, headers?: Record<string, string>): string {
@@ -74,7 +74,7 @@ function formatDuration(ms: number): string {
 	return string.format("%d:%02d", mins, secs);
 }
 
-function pickTranscoding(track: SoundCloudTrack): { transcoding: SoundCloudTranscoding; ext: "mp3" | "m4a" } | undefined {
+function pickTranscoding(track: SoundCloudTrack): { transcoding: SoundCloudTranscoding; ext: "mp3" } | undefined {
 	const list = track.media?.transcodings;
 	if (!list) {
 		return undefined;
@@ -87,11 +87,6 @@ function pickTranscoding(track: SoundCloudTrack): { transcoding: SoundCloudTrans
 	for (const t of list) {
 		if (t.format.protocol === "hls" && t.format.mime_type === "audio/mpeg") {
 			return { transcoding: t, ext: "mp3" };
-		}
-	}
-	for (const t of list) {
-		if (t.format.protocol === "hls" && t.format.mime_type.sub(1, 9) === "audio/mp4") {
-			return { transcoding: t, ext: "m4a" };
 		}
 	}
 	return undefined;
@@ -197,7 +192,7 @@ function Music() {
 				const clientId = resolveClientId();
 				const encoded = HttpService.UrlEncode(q);
 				const body = httpGetRaw(
-					`https://api-v2.soundcloud.com/search/tracks?q=${encoded}&client_id=${clientId}&limit=15`,
+					`https://api-v2.soundcloud.com/search/tracks?q=${encoded}&client_id=${clientId}&limit=50`,
 				);
 				const data = HttpService.JSONDecode(body) as { collection?: SoundCloudTrack[] };
 				const found: SearchTrack[] = [];
@@ -287,6 +282,7 @@ function Music() {
 				}
 				sound.Stop();
 				sound.SoundId = loadAsset(filePath);
+				sound.TimePosition = 0;
 				sound.Play();
 				setNowPlaying(`${track.title} — ${track.artist}`);
 				setIsPlaying(true);
