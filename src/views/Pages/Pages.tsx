@@ -5,8 +5,10 @@ import { useCurrentPage } from "hooks/use-current-page";
 import { DashboardPage } from "store/models/dashboard.model";
 import Apps from "./Apps";
 import Home from "./Home";
+import Music from "./Music";
 import Options from "./Options";
 import Scripts from "./Scripts";
+import Search from "./Search";
 
 function Pages() {
 	const currentPage = useCurrentPage();
@@ -16,6 +18,8 @@ function Pages() {
 			<Home Key="home" />
 			<Apps Key="apps" />
 			{isScriptsVisible && <Scripts Key="scripts" />}
+			<Music Key="music" />
+			<Search Key="search" />
 			<Options Key="options" />
 		</>
 	);

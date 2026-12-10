@@ -14,14 +14,16 @@ import { getColorInSequence, hex } from "utils/color3";
 import { px, scale } from "utils/udim2";
 import NavbarTab from "./NavbarTab";
 
-const NAVBAR_SIZE = px(400, 56);
+const TAB_COUNT = 6;
+const TAB_WIDTH = 80;
+const NAVBAR_SIZE = px(TAB_COUNT * TAB_WIDTH, 56);
 
 function Navbar() {
 	const theme = useTheme("navbar");
 	const page = useCurrentPage();
 	const isOpen = useAppSelector((state) => state.dashboard.isOpen);
 
-	const alpha = useSpring(PAGE_TO_INDEX[page] / 4, { frequency: 3.9, dampingRatio: 0.76 });
+	const alpha = useSpring(PAGE_TO_INDEX[page] / TAB_COUNT, { frequency: 3.9, dampingRatio: 0.76 });
 
 	return (
 		<frame
@@ -41,8 +43,8 @@ function Navbar() {
 			/>
 			<Underglow
 				transparency={theme.glowTransparency}
-				position={alpha.map((a) => a + 0.125)}
-				sequenceColor={alpha.map((a) => getColorInSequence(theme.accentGradient.color, a + 0.125))}
+				position={alpha.map((a) => a + 0.5 / TAB_COUNT)}
+				sequenceColor={alpha.map((a) => getColorInSequence(theme.accentGradient.color, a + 0.5 / TAB_COUNT))}
 			/>
 
 			{/* Body */}
@@ -55,13 +57,13 @@ function Navbar() {
 
 			{/* Accent */}
 			<Canvas
-				size={px(100, 56)}
-				position={alpha.map((a) => scale(math.round(a * 800) / 800, 0))}
+				size={px(TAB_WIDTH, 56)}
+				position={alpha.map((a) => scale(math.round(a * 960) / 960, 0))}
 				clipsDescendants
 			>
 				<frame
 					Size={NAVBAR_SIZE}
-					Position={alpha.map((a) => scale(-4 * (math.round(a * 800) / 800), 0))}
+					Position={alpha.map((a) => scale(-TAB_COUNT * (math.round(a * 960) / 960), 0))}
 					BackgroundColor3={hex("#FFFFFF")}
 					BorderSizePixel={0}
 				>
@@ -81,6 +83,8 @@ function Navbar() {
 			<NavbarTab page={DashboardPage.Home} />
 			<NavbarTab page={DashboardPage.Apps} />
 			<NavbarTab page={DashboardPage.Scripts} />
+			<NavbarTab page={DashboardPage.Music} />
+			<NavbarTab page={DashboardPage.Search} />
 			<NavbarTab page={DashboardPage.Options} />
 
 			{/* Effects */}

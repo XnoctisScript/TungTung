@@ -12,7 +12,7 @@ interface Props {
 	page: DashboardPage;
 }
 
-const TAB_SIZE = px(100, 56);
+const TAB_SIZE = px(80, 56);
 
 function NavbarTab({ page }: Props) {
 	const theme = useTheme("navbar");
@@ -26,7 +26,7 @@ function NavbarTab({ page }: Props) {
 			AutoButtonColor={false}
 			Active={!isActive}
 			Size={TAB_SIZE}
-			Position={scale(PAGE_TO_INDEX[page] / 4, 0)}
+			Position={scale(PAGE_TO_INDEX[page] / 6, 0)}
 			BackgroundTransparency={1}
 			Event={{
 				Activated: () => dispatch(setDashboardPage(page)),
