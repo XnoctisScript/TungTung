@@ -405,8 +405,8 @@ local PlayerState = {} do
 		cameraCFrame = Camera.CFrame
 		cameraFocus = Camera.Focus
 
-		-- mouseIconEnabled = UserInputService.MouseIconEnabled
-		-- UserInputService.MouseIconEnabled = false
+		mouseIconEnabled = UserInputService.MouseIconEnabled
+		UserInputService.MouseIconEnabled = false
 
 		mouseBehavior = UserInputService.MouseBehavior
 		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
@@ -438,8 +438,8 @@ local PlayerState = {} do
 		Camera.Focus = cameraFocus
 		cameraFocus = nil
 
-		-- UserInputService.MouseIconEnabled = mouseIconEnabled
-		-- mouseIconEnabled = nil
+		UserInputService.MouseIconEnabled = mouseIconEnabled
+		mouseIconEnabled = nil
 
 		UserInputService.MouseBehavior = mouseBehavior
 		mouseBehavior = nil
