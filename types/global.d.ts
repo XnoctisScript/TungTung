@@ -11,6 +11,7 @@ declare const getgenv: (() => Record<string, unknown>) | undefined;
 declare const makefolder: ((path: string) => void) | undefined;
 declare function isfolder(path: string): boolean;
 declare function isfile(path: string): boolean;
+declare const listfiles: ((path: string) => string[]) | undefined;
 declare const readfile: ((path: string) => string) | undefined;
 declare const writefile: ((path: string, content: string) => void) | undefined;
 declare const getcustomasset: ((path: string) => string) | undefined;
