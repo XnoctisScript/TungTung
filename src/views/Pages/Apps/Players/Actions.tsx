@@ -10,7 +10,10 @@ import { px, scale } from "utils/udim2";
 
 function Actions() {
 	const theme = useTheme("apps").players;
+	const tpIcon = useMoltoIcon("location-24-filled", "rbxassetid://8992042585", "fluent");
+	const hideIcon = useMoltoIcon("eye-off-24-filled", "rbxassetid://8992042653", "fluent");
 	const espIcon = useMoltoIcon("scan-object-24-filled", "rbxassetid://10723346959", "fluent");
+	const spectateIcon = useMoltoIcon("video-person-24-filled", "rbxassetid://8992042721", "fluent");
 	return (
 		<Card
 			index={2}
@@ -22,11 +25,15 @@ function Actions() {
 		>
 			<Canvas anchor={new Vector2(0.5, 0.5)} size={px(278, 49)} position={scale(0.5, 0.5)}>
 			{/* Teleport to */}
+			{/* Teleport */}
 			<ActionButton
 				action="teleport"
 				hint="<font face='GothamBlack'>Teleport to</font> this player, tap again to cancel"
 				theme={theme}
-				image="rbxassetid://8992042585"
+				image={tpIcon.image}
+				imageRectOffset={tpIcon.rectOffset}
+				imageRectSize={tpIcon.rectSize}
+				iconSize={px(24, 24)}
 				position={px(0, 0)}
 				canDeactivate
 			/>
@@ -36,7 +43,10 @@ function Actions() {
 				action="hide"
 				hint="<font face='GothamBlack'>Hide</font> this player's character; persists between players"
 				theme={theme}
-				image="rbxassetid://8992042653"
+				image={hideIcon.image}
+				imageRectOffset={hideIcon.rectOffset}
+				imageRectSize={hideIcon.rectSize}
+				iconSize={px(24, 24)}
 				position={px(72, 0)}
 				canDeactivate
 			/>
@@ -59,7 +69,10 @@ function Actions() {
 				action="spectate"
 				hint="<font face='GothamBlack'>Spectate</font> this player"
 				theme={theme}
-				image="rbxassetid://8992042721"
+				image={spectateIcon.image}
+				imageRectOffset={spectateIcon.rectOffset}
+				imageRectSize={spectateIcon.rectSize}
+				iconSize={px(24, 24)}
 				position={px(217, 0)}
 				canDeactivate
 			/>

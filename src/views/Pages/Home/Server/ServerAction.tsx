@@ -18,9 +18,22 @@ interface Props {
 	borderEnabled?: boolean;
 	iconPosition?: UDim2;
 	iconSize?: UDim2;
+	imageRectOffset?: Vector2;
+	imageRectSize?: Vector2;
 }
 
-function ServerAction({ action, hint, icon, size, position, borderEnabled, iconPosition, iconSize = px(36, 36) }: Props) {
+function ServerAction({
+	action,
+	hint,
+	icon,
+	size,
+	position,
+	borderEnabled,
+	iconPosition,
+	iconSize = px(36, 36),
+	imageRectOffset = Vector2.zero,
+	imageRectSize = Vector2.zero,
+}: Props) {
 	const dispatch = useAppDispatch();
 	const theme = useTheme("home").server[action === "switchServer" ? "switchButton" : "rejoinButton"];
 	const active = useAppSelector((state) => state.jobs[action].active);
@@ -59,6 +72,8 @@ function ServerAction({ action, hint, icon, size, position, borderEnabled, iconP
 		>
 			<imagelabel
 				Image={icon}
+				ImageRectOffset={imageRectOffset}
+				ImageRectSize={imageRectSize}
 				ImageColor3={foreground}
 				ImageTransparency={useSpring(
 					active ? 0 : hovered ? theme.foregroundTransparency - 0.25 : theme.foregroundTransparency,

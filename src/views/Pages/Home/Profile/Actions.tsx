@@ -4,17 +4,22 @@ import ActionButton from "components/ActionButton";
 import Border from "components/Border";
 import Canvas from "components/Canvas";
 import { useTheme } from "hooks/use-theme";
+import { useMoltoIcon } from "utils/molto-icon";
 import { px } from "utils/udim2";
 
 function Actions() {
 	const theme = useTheme("home").profile;
+	const freecamIcon = useMoltoIcon("camera-24-filled", "rbxassetid://8992253933", "fluent");
 	return (
 		<Canvas position={px(193, 210)} size={px(85, 58)} clipsDescendants>
 			<ActionButton
 				action="freecam"
 				hint="<font face='GothamBlack'>Set freecam</font>, use Q & E to move vertically"
 				theme={theme}
-				image="rbxassetid://8992253933"
+				image={freecamIcon.image}
+				imageRectOffset={freecamIcon.rectOffset}
+				imageRectSize={freecamIcon.rectSize}
+				iconSize={px(24, 24)}
 				position={px(0, -4)}
 				size={px(85, 62)}
 				canDeactivate

@@ -6,12 +6,15 @@ import Card from "components/Card";
 import { IS_DEV } from "constants";
 import { useTheme } from "hooks/use-theme";
 import { DashboardPage } from "store/models/dashboard.model";
+import { useMoltoIcon } from "utils/molto-icon";
 import { px } from "utils/udim2";
 import ServerAction from "views/Pages/Home/Server/ServerAction";
 import StatusLabel from "./StatusLabel";
 
 function Server() {
 	const theme = useTheme("home").server;
+	const switchIcon = useMoltoIcon("arrow-swap-24-filled", "rbxassetid://8992259774", "fluent");
+	const rejoinIcon = useMoltoIcon("arrow-sync-24-filled", "rbxassetid://8992259894", "fluent");
 
 	return (
 		<Card
@@ -60,24 +63,28 @@ function Server() {
 					<ServerAction
 						action="switchServer"
 						hint="<font face='GothamBlack'>Switch</font> to a different server"
-						icon="rbxassetid://8992259774"
+						icon={switchIcon.image}
+						imageRectOffset={switchIcon.rectOffset}
+						imageRectSize={switchIcon.rectSize}
 						size={px(52, 49)}
 						position={px(0, 0)}
 						borderEnabled={false}
 						iconPosition={new UDim2(0.5, 0, 0, 21)}
-						iconSize={px(26, 26)}
+						iconSize={px(22, 22)}
 					/>
 				</Canvas>
 				<Canvas position={px(0, 41)} size={px(52, 41)} clipsDescendants>
 					<ServerAction
 						action="rejoinServer"
 						hint="<font face='GothamBlack'>Rejoin</font> this server"
-						icon="rbxassetid://8992259894"
+						icon={rejoinIcon.image}
+						imageRectOffset={rejoinIcon.rectOffset}
+						imageRectSize={rejoinIcon.rectSize}
 						size={px(52, 49)}
 						position={px(0, -8)}
 						borderEnabled={false}
 						iconPosition={new UDim2(0.5, 0, 0, 28)}
-						iconSize={px(26, 26)}
+						iconSize={px(22, 22)}
 					/>
 				</Canvas>
 			</Canvas>

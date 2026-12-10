@@ -6,6 +6,7 @@ import Canvas from "components/Canvas";
 import Fill from "components/Fill";
 import { useSpring } from "hooks/common/use-spring";
 import { useTheme } from "hooks/use-theme";
+import { useMoltoIcon } from "utils/molto-icon";
 import { px, scale } from "utils/udim2";
 
 const FRIEND_SPRING_OPTIONS = { frequency: 6 };
@@ -18,6 +19,7 @@ interface Props {
 function FriendItem({ friend, index }: Props) {
 	const theme = useTheme("home").friendActivity.friendButton;
 	const [isHovered, setHovered] = useState(false);
+	const playIcon = useMoltoIcon("play-24-filled", "rbxassetid://8992244380", "fluent");
 
 	const avatar = `https://www.roblox.com/headshot-thumbnail/image?userId=${friend.VisitorId}&width=48&height=48&format=png`;
 
@@ -67,11 +69,13 @@ function FriendItem({ friend, index }: Props) {
 			{/* Play icon */}
 			<Canvas clipsDescendants>
 				<imagelabel
-					Image="rbxassetid://8992244380"
+					Image={playIcon.image}
+					ImageRectOffset={playIcon.rectOffset}
+					ImageRectSize={playIcon.rectSize}
 					ImageColor3={isHovered && theme.foregroundAccent ? theme.foregroundAccent : theme.foreground}
 					ImageTransparency={theme.foregroundTransparency}
-					Size={px(36, 36)}
-					Position={px(48, 6)}
+					Size={px(22, 22)}
+					Position={px(55, 13)}
 					BackgroundTransparency={1}
 				/>
 			</Canvas>

@@ -11,6 +11,7 @@ import Glow, { GlowRadius } from "components/Glow";
 import { useScale } from "hooks/use-scale";
 import { useTheme } from "hooks/use-theme";
 import { DashboardPage } from "store/models/dashboard.model";
+import { useMoltoIcon } from "utils/molto-icon";
 import { px, scale } from "utils/udim2";
 
 const MUSIC_FOLDER = "_orca/music";
@@ -256,6 +257,16 @@ function Music() {
 	const scaleFactor = useScale();
 	const theme = useTheme("home").profile;
 	const accent = theme.highlight.flight;
+
+	const noteIcon = useMoltoIcon("music-note-2-24-filled", "rbxassetid://11461736010", "fluent");
+	const shuffleIcon = useMoltoIcon("arrow-shuffle-24-filled", "rbxassetid://10734953451", "fluent");
+	const prevIcon = useMoltoIcon("previous-24-filled", "", "fluent");
+	const playIcon = useMoltoIcon("play-24-filled", "", "fluent");
+	const pauseIcon = useMoltoIcon("pause-24-filled", "", "fluent");
+	const nextIcon = useMoltoIcon("next-24-filled", "", "fluent");
+	const loopIcon = useMoltoIcon("arrow-sync-24-filled", "rbxassetid://10734933826", "fluent");
+	const searchIcon = useMoltoIcon("search-24-filled", "rbxassetid://10734943674", "fluent");
+	const queueIcon = useMoltoIcon("comment-quote-24-filled", "rbxassetid://10723427081", "fluent");
 
 	const [browserTab, setBrowserTab] = useState<"search" | "queue">("search");
 	const [query, setQuery] = useState("");
@@ -677,10 +688,12 @@ function Music() {
 								</imagelabel>
 							) : (
 								<imagelabel
-									Image="rbxassetid://11461736010"
+									Image={noteIcon.image}
+									ImageRectOffset={noteIcon.rectOffset}
+									ImageRectSize={noteIcon.rectSize}
 									ImageColor3={isPlaying ? accent : theme.foreground}
 									ImageTransparency={isPlaying ? 0 : 0.4}
-									Size={px(46, 46)}
+									Size={px(42, 42)}
 									Position={scale(0.5, 0.5)}
 									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
@@ -789,7 +802,9 @@ function Music() {
 								transparency={isShuffled ? 0.75 : 1}
 							>
 								<imagelabel
-									Image="rbxassetid://10734953451"
+									Image={shuffleIcon.image}
+									ImageRectOffset={shuffleIcon.rectOffset}
+									ImageRectSize={shuffleIcon.rectSize}
 									ImageColor3={isShuffled ? theme.highlight.jumpHeight : theme.foreground}
 									ImageTransparency={isShuffled ? 0 : 0.45}
 									Size={px(20, 20)}
@@ -806,26 +821,16 @@ function Music() {
 								color={theme.background}
 								transparency={1}
 							>
-								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(22, 20)}>
-									<frame
-										Size={px(3, 15)}
-										Position={px(1, 2)}
-										BackgroundColor3={theme.foreground}
-										BorderSizePixel={0}
-									>
-										<uicorner CornerRadius={new UDim(1, 0)} />
-									</frame>
-									<imagelabel
-										Image="rbxassetid://3926307971"
-										ImageRectOffset={new Vector2(764, 244)}
-										ImageRectSize={new Vector2(36, 36)}
-										ImageColor3={theme.foreground}
-										Rotation={180}
-										Size={px(20, 20)}
-										Position={px(4, 0)}
-										BackgroundTransparency={1}
-									/>
-								</Canvas>
+								<imagelabel
+									Image={prevIcon.image}
+									ImageRectOffset={prevIcon.rectOffset}
+									ImageRectSize={prevIcon.rectSize}
+									ImageColor3={theme.foreground}
+									Size={px(20, 20)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
+									BackgroundTransparency={1}
+								/>
 							</BrightButton>
 							<BrightButton
 								onActivate={togglePlay}
@@ -835,37 +840,16 @@ function Music() {
 								color={isPlaying ? accent : theme.foreground}
 								transparency={0}
 							>
-								{isPlaying ? (
-									<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(14, 16)}>
-										<frame
-											Size={px(4, 16)}
-											Position={px(0, 0)}
-											BackgroundColor3={theme.foreground}
-											BorderSizePixel={0}
-										>
-											<uicorner CornerRadius={new UDim(1, 0)} />
-										</frame>
-										<frame
-											Size={px(4, 16)}
-											Position={px(10, 0)}
-											BackgroundColor3={theme.foreground}
-											BorderSizePixel={0}
-										>
-											<uicorner CornerRadius={new UDim(1, 0)} />
-										</frame>
-									</Canvas>
-								) : (
-									<imagelabel
-										Image="rbxassetid://3926307971"
-										ImageRectOffset={new Vector2(764, 244)}
-										ImageRectSize={new Vector2(36, 36)}
-										ImageColor3={theme.background}
-										Size={px(24, 24)}
-										Position={scale(0.5, 0.5)}
-										AnchorPoint={new Vector2(0.5, 0.5)}
-										BackgroundTransparency={1}
-									/>
-								)}
+								<imagelabel
+									Image={isPlaying ? pauseIcon.image : playIcon.image}
+									ImageRectOffset={isPlaying ? pauseIcon.rectOffset : playIcon.rectOffset}
+									ImageRectSize={isPlaying ? pauseIcon.rectSize : playIcon.rectSize}
+									ImageColor3={isPlaying ? theme.foreground : theme.background}
+									Size={px(22, 22)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
+									BackgroundTransparency={1}
+								/>
 							</BrightButton>
 							<BrightButton
 								onActivate={() => skipTrack(1)}
@@ -875,25 +859,16 @@ function Music() {
 								color={theme.background}
 								transparency={1}
 							>
-								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(22, 20)}>
-									<imagelabel
-										Image="rbxassetid://3926307971"
-										ImageRectOffset={new Vector2(764, 244)}
-										ImageRectSize={new Vector2(36, 36)}
-										ImageColor3={theme.foreground}
-										Size={px(20, 20)}
-										Position={px(-2, 0)}
-										BackgroundTransparency={1}
-									/>
-									<frame
-										Size={px(3, 15)}
-										Position={px(17, 2)}
-										BackgroundColor3={theme.foreground}
-										BorderSizePixel={0}
-									>
-										<uicorner CornerRadius={new UDim(1, 0)} />
-									</frame>
-								</Canvas>
+								<imagelabel
+									Image={nextIcon.image}
+									ImageRectOffset={nextIcon.rectOffset}
+									ImageRectSize={nextIcon.rectSize}
+									ImageColor3={theme.foreground}
+									Size={px(20, 20)}
+									Position={scale(0.5, 0.5)}
+									AnchorPoint={new Vector2(0.5, 0.5)}
+									BackgroundTransparency={1}
+								/>
 							</BrightButton>
 							<BrightButton
 								onActivate={() => setIsLooped(!isLooped)}
@@ -904,7 +879,9 @@ function Music() {
 								transparency={isLooped ? 0.75 : 1}
 							>
 								<imagelabel
-									Image={isLooped ? "rbxassetid://10734933826" : "rbxassetid://10734933966"}
+									Image={loopIcon.image}
+									ImageRectOffset={loopIcon.rectOffset}
+									ImageRectSize={loopIcon.rectSize}
 									ImageColor3={isLooped ? accent : theme.foreground}
 									ImageTransparency={isLooped ? 0 : 0.45}
 									Size={px(20, 20)}
@@ -966,7 +943,9 @@ function Music() {
 							transparency={0}
 						>
 							<imagelabel
-								Image="rbxassetid://10734943674"
+								Image={searchIcon.image}
+								ImageRectOffset={searchIcon.rectOffset}
+								ImageRectSize={searchIcon.rectSize}
 								ImageColor3={theme.foreground}
 								Size={px(18, 18)}
 								Position={scale(0.5, 0.5)}
@@ -983,7 +962,9 @@ function Music() {
 							transparency={browserTab === "queue" ? 0 : 0.35}
 						>
 							<imagelabel
-								Image="rbxassetid://10723427081"
+								Image={queueIcon.image}
+								ImageRectOffset={queueIcon.rectOffset}
+								ImageRectSize={queueIcon.rectSize}
 								ImageColor3={browserTab === "queue" ? theme.background : theme.foreground}
 								Size={px(18, 18)}
 								Position={scale(0.5, 0.5)}
