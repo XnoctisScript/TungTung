@@ -23,10 +23,10 @@ When run with auto-execution, Orca will start minimized by default.
 
 ### :pushpin: Latest release
 
-Runs the latest release build of Orca.
+Runs the latest release build of TungTung.
 
 ```lua
-loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/DarkNetworks/Orca/master/public/latest.lua"))()
+loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/XnoctisScript/TungTung/main/public/latest.lua"))()
 ```
 
 ### :construction: Nightly snapshot
@@ -34,7 +34,7 @@ loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/DarkNetworks/Orc
 Runs a snapshot of new updates we have not published yet. You will get new features earlier, but they may be unstable.
 
 ```lua
-loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/DarkNetworks/Orca/master/public/snapshot.lua"))()
+loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/XnoctisScript/TungTung/main/public/snapshot.lua"))()
 ```
 
 &nbsp;
