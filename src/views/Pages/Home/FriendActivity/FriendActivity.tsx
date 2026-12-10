@@ -29,21 +29,10 @@ function FriendActivity() {
 	useInterval(() => forceUpdate(), currentGames.size() === 0 && status !== "pending" ? 5000 : 30000);
 
 	return (
-		<Card index={3} page={DashboardPage.Home} theme={theme} size={px(326, 416)} position={new UDim2(0, 374, 1, 0)}>
-			<textlabel
-				Text="Friend Activity"
-				Font="GothamBlack"
-				TextSize={20}
-				TextColor3={theme.foreground}
-				TextXAlignment="Left"
-				TextYAlignment="Top"
-				Position={px(24, 24)}
-				BackgroundTransparency={1}
-			/>
-
+		<Card index={3} page={DashboardPage.Home} theme={theme} size={px(326, 280)} position={new UDim2(0, 374, 1, 0)}>
 			<Canvas
 				anchor={new Vector2(0, 1)}
-				size={useSpring(games.size() > 0 ? new UDim2(1, 0, 0, 344) : new UDim2(1, 0, 0, 0), {})}
+				size={useSpring(games.size() > 0 ? new UDim2(1, 0, 0, 256) : new UDim2(1, 0, 0, 0), {})}
 				position={scale(0, 1)}
 			>
 				<scrollingframe
