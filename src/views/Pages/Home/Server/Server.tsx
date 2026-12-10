@@ -56,36 +56,31 @@ function Server() {
 			/>
 
 			{/* Connected server actions */}
-			<Canvas position={new UDim2(1, -66 - 24, 0, 20)} size={px(66, 100)}>
-				<Canvas position={px(0, 0)} size={px(66, 50)} clipsDescendants>
+			<Canvas position={new UDim2(1, -52 - 24, 0, 29)} size={px(52, 82)}>
+				<Canvas position={px(0, 0)} size={px(52, 41)} clipsDescendants>
 					<ServerAction
 						action="switchServer"
 						hint="<font face='GothamBlack'>Switch</font> to a different server"
 						icon="rbxassetid://8992259774"
-						size={px(66, 58)}
+						size={px(52, 49)}
 						position={px(0, 0)}
 						borderEnabled={false}
-						iconPosition={new UDim2(0.5, 0, 0, 25)}
+						iconPosition={new UDim2(0.5, 0, 0, 21)}
+						iconSize={px(26, 26)}
 					/>
 				</Canvas>
-				<Canvas position={px(0, 50)} size={px(66, 50)} clipsDescendants>
+				<Canvas position={px(0, 41)} size={px(52, 41)} clipsDescendants>
 					<ServerAction
 						action="rejoinServer"
 						hint="<font face='GothamBlack'>Rejoin</font> this server"
 						icon="rbxassetid://8992259894"
-						size={px(66, 58)}
+						size={px(52, 49)}
 						position={px(0, -8)}
 						borderEnabled={false}
-						iconPosition={new UDim2(0.5, 0, 0, 33)}
+						iconPosition={new UDim2(0.5, 0, 0, 28)}
+						iconSize={px(26, 26)}
 					/>
 				</Canvas>
-				<frame
-					Size={px(64, 1)}
-					Position={px(1, 50)}
-					BackgroundColor3={theme.foreground}
-					BackgroundTransparency={0.8}
-					BorderSizePixel={0}
-				/>
 				{(theme.switchButton.outlined || theme.rejoinButton.outlined) && (
 					<Border color={theme.foreground} radius={8} transparency={0.8} />
 				)}

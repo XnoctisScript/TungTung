@@ -17,9 +17,10 @@ interface Props {
 	position: UDim2;
 	borderEnabled?: boolean;
 	iconPosition?: UDim2;
+	iconSize?: UDim2;
 }
 
-function ServerAction({ action, hint, icon, size, position, borderEnabled, iconPosition }: Props) {
+function ServerAction({ action, hint, icon, size, position, borderEnabled, iconPosition, iconSize = px(36, 36) }: Props) {
 	const dispatch = useAppDispatch();
 	const theme = useTheme("home").server[action === "switchServer" ? "switchButton" : "rejoinButton"];
 	const active = useAppSelector((state) => state.jobs[action].active);
@@ -64,7 +65,7 @@ function ServerAction({ action, hint, icon, size, position, borderEnabled, iconP
 					{},
 				)}
 				AnchorPoint={new Vector2(0.5, 0.5)}
-				Size={px(36, 36)}
+				Size={iconSize}
 				Position={iconPosition ?? scale(0.5, 0.5)}
 				BackgroundTransparency={1}
 			/>
