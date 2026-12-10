@@ -183,12 +183,22 @@ local Input = {} do
 		return (kGamepad + kKeyboard)*(navSpeed*(shift and NAV_SHIFT_MUL or 1))
 	end
 
+	local rightMouseDown = false
+	local inputConnections = {}
+
 	function Input.Pan(dt)
 		local kGamepad = Vector2.new(
 			thumbstickCurve(gamepad.Thumbstick2.Y),
 			thumbstickCurve(-gamepad.Thumbstick2.X)
 		)*PAN_GAMEPAD_SPEED
-		local kMouse = mouse.Delta*PAN_MOUSE_SPEED/(dt*60)
+		local delta = mouse.Delta
+		if rightMouseDown or UserInputService.MouseBehavior ~= Enum.MouseBehavior.Default then
+			local uisDelta = UserInputService:GetMouseDelta()
+			if uisDelta.Magnitude > 0 then
+				delta = Vector2.new(-uisDelta.Y, -uisDelta.X)
+			end
+		end
+		local kMouse = delta*PAN_MOUSE_SPEED/(math.max(dt, 1/240)*60)
 		mouse.Delta = Vector2.new()
 		return kGamepad + kMouse
 	end
@@ -248,20 +258,44 @@ local Input = {} do
 				Enum.KeyCode.Q, -- Enum.KeyCode.Y,
 				Enum.KeyCode.Up, Enum.KeyCode.Down
 			)
-			ContextActionService:BindActionAtPriority(FREECAM_RENDER_ID .. "FreecamMousePan",          MousePan,   false, INPUT_PRIORITY, Enum.UserInputType.MouseMovement)
 			ContextActionService:BindActionAtPriority(FREECAM_RENDER_ID .. "FreecamMouseWheel",        MouseWheel, false, INPUT_PRIORITY, Enum.UserInputType.MouseWheel)
 			ContextActionService:BindActionAtPriority(FREECAM_RENDER_ID .. "FreecamGamepadButton",     GpButton,   false, INPUT_PRIORITY, Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY)
 			ContextActionService:BindActionAtPriority(FREECAM_RENDER_ID .. "FreecamGamepadTrigger",    Trigger,    false, INPUT_PRIORITY, Enum.KeyCode.ButtonR2, Enum.KeyCode.ButtonL2)
 			ContextActionService:BindActionAtPriority(FREECAM_RENDER_ID .. "FreecamGamepadThumbstick", Thumb,      false, INPUT_PRIORITY, Enum.KeyCode.Thumbstick1, Enum.KeyCode.Thumbstick2)
+
+			table.insert(inputConnections, UserInputService.InputBegan:Connect(function(input)
+				if input.UserInputType == Enum.UserInputType.MouseButton2 then
+					rightMouseDown = true
+					UserInputService.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
+				end
+			end))
+
+			table.insert(inputConnections, UserInputService.InputEnded:Connect(function(input)
+				if input.UserInputType == Enum.UserInputType.MouseButton2 then
+					rightMouseDown = false
+					UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+				end
+			end))
+
+			table.insert(inputConnections, UserInputService.InputChanged:Connect(function(input)
+				if input.UserInputType == Enum.UserInputType.MouseMovement and (rightMouseDown or UserInputService.MouseBehavior ~= Enum.MouseBehavior.Default) then
+					local delta = input.Delta
+					mouse.Delta = mouse.Delta + Vector2.new(-delta.Y, -delta.X)
+				end
+			end))
 		end
 
 		function Input.StopCapture()
 			navSpeed = 1
+			rightMouseDown = false
+			for _, conn in ipairs(inputConnections) do
+				conn:Disconnect()
+			end
+			table.clear(inputConnections)
 			Zero(gamepad)
 			Zero(keyboard)
 			Zero(mouse)
 			ContextActionService:UnbindAction(FREECAM_RENDER_ID .. "FreecamKeyboard")
-			ContextActionService:UnbindAction(FREECAM_RENDER_ID .. "FreecamMousePan")
 			ContextActionService:UnbindAction(FREECAM_RENDER_ID .. "FreecamMouseWheel")
 			ContextActionService:UnbindAction(FREECAM_RENDER_ID .. "FreecamGamepadButton")
 			ContextActionService:UnbindAction(FREECAM_RENDER_ID .. "FreecamGamepadTrigger")
