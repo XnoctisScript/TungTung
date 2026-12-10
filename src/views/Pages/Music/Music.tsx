@@ -793,8 +793,8 @@ function Music() {
 								<imagelabel
 									Image="rbxassetid://10734953451"
 									ImageColor3={theme.foreground}
-									ImageTransparency={isShuffled ? 0 : 0.45}
-									Size={px(18, 18)}
+									ImageTransparency={isShuffled ? 0 : 0.35}
+									Size={px(20, 20)}
 									Position={scale(0.5, 0.5)}
 									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
@@ -810,14 +810,26 @@ function Music() {
 								borderColor={theme.button.foreground}
 								transparency={theme.button.backgroundTransparency}
 							>
-								<imagelabel
-									Image="rbxassetid://10734961526"
-									ImageColor3={theme.foreground}
-									Size={px(18, 18)}
-									Position={scale(0.5, 0.5)}
-									AnchorPoint={new Vector2(0.5, 0.5)}
-									BackgroundTransparency={1}
-								/>
+								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(20, 18)}>
+									<frame
+										Size={px(3, 14)}
+										Position={px(1, 2)}
+										BackgroundColor3={theme.foreground}
+										BorderSizePixel={0}
+									>
+										<uicorner CornerRadius={new UDim(1, 0)} />
+									</frame>
+									<imagelabel
+										Image="rbxassetid://3926307971"
+										ImageRectOffset={new Vector2(764, 244)}
+										ImageRectSize={new Vector2(36, 36)}
+										ImageColor3={theme.foreground}
+										Rotation={180}
+										Size={px(18, 18)}
+										Position={px(4, 0)}
+										BackgroundTransparency={1}
+									/>
+								</Canvas>
 							</BrightButton>
 							<BrightButton
 								onActivate={togglePlay}
@@ -827,14 +839,37 @@ function Music() {
 								color={isPlaying ? accent : theme.foreground}
 								transparency={0}
 							>
-								<imagelabel
-									Image={isPlaying ? "rbxassetid://10734919336" : "rbxassetid://10734923549"}
-									ImageColor3={isPlaying ? theme.foreground : theme.background}
-									Size={px(20, 20)}
-									Position={scale(0.5, 0.5)}
-									AnchorPoint={new Vector2(0.5, 0.5)}
-									BackgroundTransparency={1}
-								/>
+								{isPlaying ? (
+									<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(14, 16)}>
+										<frame
+											Size={px(4, 16)}
+											Position={px(0, 0)}
+											BackgroundColor3={theme.foreground}
+											BorderSizePixel={0}
+										>
+											<uicorner CornerRadius={new UDim(1, 0)} />
+										</frame>
+										<frame
+											Size={px(4, 16)}
+											Position={px(10, 0)}
+											BackgroundColor3={theme.foreground}
+											BorderSizePixel={0}
+										>
+											<uicorner CornerRadius={new UDim(1, 0)} />
+										</frame>
+									</Canvas>
+								) : (
+									<imagelabel
+										Image="rbxassetid://3926307971"
+										ImageRectOffset={new Vector2(764, 244)}
+										ImageRectSize={new Vector2(36, 36)}
+										ImageColor3={theme.background}
+										Size={px(24, 24)}
+										Position={scale(0.5, 0.5)}
+										AnchorPoint={new Vector2(0.5, 0.5)}
+										BackgroundTransparency={1}
+									/>
+								)}
 							</BrightButton>
 							<BrightButton
 								onActivate={() => skipTrack(1)}
@@ -846,14 +881,25 @@ function Music() {
 								borderColor={theme.button.foreground}
 								transparency={theme.button.backgroundTransparency}
 							>
-								<imagelabel
-									Image="rbxassetid://10734961809"
-									ImageColor3={theme.foreground}
-									Size={px(18, 18)}
-									Position={scale(0.5, 0.5)}
-									AnchorPoint={new Vector2(0.5, 0.5)}
-									BackgroundTransparency={1}
-								/>
+								<Canvas anchor={new Vector2(0.5, 0.5)} position={scale(0.5, 0.5)} size={px(20, 18)}>
+									<imagelabel
+										Image="rbxassetid://3926307971"
+										ImageRectOffset={new Vector2(764, 244)}
+										ImageRectSize={new Vector2(36, 36)}
+										ImageColor3={theme.foreground}
+										Size={px(18, 18)}
+										Position={px(-2, 0)}
+										BackgroundTransparency={1}
+									/>
+									<frame
+										Size={px(3, 14)}
+										Position={px(16, 2)}
+										BackgroundColor3={theme.foreground}
+										BorderSizePixel={0}
+									>
+										<uicorner CornerRadius={new UDim(1, 0)} />
+									</frame>
+								</Canvas>
 							</BrightButton>
 							<BrightButton
 								onActivate={() => setIsLooped(!isLooped)}
@@ -868,8 +914,8 @@ function Music() {
 								<imagelabel
 									Image={isLooped ? "rbxassetid://10734933826" : "rbxassetid://10734933966"}
 									ImageColor3={theme.foreground}
-									ImageTransparency={isLooped ? 0 : 0.45}
-									Size={px(18, 18)}
+									ImageTransparency={isLooped ? 0 : 0.35}
+									Size={px(20, 20)}
 									Position={scale(0.5, 0.5)}
 									AnchorPoint={new Vector2(0.5, 0.5)}
 									BackgroundTransparency={1}
