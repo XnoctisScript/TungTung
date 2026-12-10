@@ -1,7 +1,6 @@
 import Roact from "@rbxts/roact";
 import { hooked } from "@rbxts/roact-hooked";
 import { Players } from "@rbxts/services";
-import Border from "components/Border";
 import Canvas from "components/Canvas";
 import Card from "components/Card";
 import { IS_DEV } from "constants";
@@ -81,9 +80,6 @@ function Server() {
 						iconSize={px(26, 26)}
 					/>
 				</Canvas>
-				{(theme.switchButton.outlined || theme.rejoinButton.outlined) && (
-					<Border color={theme.foreground} radius={8} transparency={0.8} />
-				)}
 			</Canvas>
 		</Card>
 	);
