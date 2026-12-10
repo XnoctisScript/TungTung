@@ -56,6 +56,7 @@ function decodeBase64(input: string): string {
 			if (bits >= 8) {
 				bits -= 8;
 				const byte = math.floor(acc / 2 ** bits) % 256;
+				acc = acc % 2 ** bits;
 				out.push(string.char(byte));
 			}
 		}
@@ -76,7 +77,7 @@ function getWaveAsset(): string | undefined {
 		if (isfolder && makefolder && !isfolder("_orca")) {
 			makefolder("_orca");
 		}
-		const path = "_orca/wave_v1.png";
+		const path = "_orca/wave_v2.png";
 		if (!isfile || !isfile(path)) {
 			writefile(path, decodeBase64(WAVE_PNG_B64));
 		}
