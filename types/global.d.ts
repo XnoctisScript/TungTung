@@ -13,6 +13,8 @@ declare function isfolder(path: string): boolean;
 declare function isfile(path: string): boolean;
 declare const readfile: ((path: string) => string) | undefined;
 declare const writefile: ((path: string, content: string) => void) | undefined;
+declare const getcustomasset: ((path: string) => string) | undefined;
+declare const getsynasset: ((path: string) => string) | undefined;
 
 declare function loadstring(chunk: string, chunkname?: string): LuaTuple<[(() => unknown) | undefined, string | undefined]>;
 
