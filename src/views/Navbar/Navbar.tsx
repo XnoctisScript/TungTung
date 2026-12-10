@@ -82,8 +82,8 @@ function Navbar() {
 			{/* Tabs */}
 			<NavbarTab page={DashboardPage.Home} />
 			<NavbarTab page={DashboardPage.Apps} />
-			<NavbarTab page={DashboardPage.Scripts} />
 			<NavbarTab page={DashboardPage.Music} />
+			<NavbarTab page={DashboardPage.Scripts} />
 			<NavbarTab page={DashboardPage.Options} />
 
 			{/* Effects */}

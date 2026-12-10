@@ -18,8 +18,8 @@ export interface DashboardState {
 export const PAGE_TO_INDEX: Record<DashboardPage, number> = {
 	[DashboardPage.Home]: 0,
 	[DashboardPage.Apps]: 1,
-	[DashboardPage.Scripts]: 2,
-	[DashboardPage.Music]: 3,
+	[DashboardPage.Music]: 2,
+	[DashboardPage.Scripts]: 3,
 	[DashboardPage.Options]: 4,
 };
 
