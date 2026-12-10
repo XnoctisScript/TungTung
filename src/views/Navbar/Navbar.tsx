@@ -1,7 +1,6 @@
 import Roact from "@rbxts/roact";
 import { hooked } from "@rbxts/roact-hooked";
 import Acrylic from "components/Acrylic";
-import Border from "components/Border";
 import Canvas from "components/Canvas";
 import Fill from "components/Fill";
 import Glow, { GlowRadius } from "components/Glow";
@@ -17,7 +16,7 @@ import NavbarTab from "./NavbarTab";
 const TAB_COUNT = 5;
 const TAB_WIDTH = 80;
 const NAVBAR_SIZE = px(TAB_COUNT * TAB_WIDTH, 56);
-const WAVE_WIDTH = 140;
+const WAVE_WIDTH = 80;
 const WAVE_PEAK = 18;
 const WAVE_SLICE_WIDTH = 2;
 const WAVE_SLICES: Array<{ x: number; h: number }> = [];
@@ -32,7 +31,7 @@ for (let x = 0; x < WAVE_WIDTH; x += WAVE_SLICE_WIDTH) {
 }
 
 const WAVE_PNG_B64 =
-	"iVBORw0KGgoAAAANSUhEUgAAAjAAAABICAYAAADoH8/qAAAERElEQVR42u3d623iQBhG4ZRACZRACS6BEijBJdABJbgEl+ASXAIlUMJsIs3sziYkIuDb2M+RjlbaH7shAfvNdxm/hRDeSDJ6CCFU0fr9786Z3R2v4Xmu3/yb+f9ZZ1/Pwc+HZNI3gdyOKQikcNDGwNCH8ujj195mrye9Pj9rUoAhWWAF5Rhv6E28yd/C9rjF197E78VRBYcUYEguK6i82srZGtesVSXYkAIMyRFbP3VWUcE4pIpNrRVFCjAkf19ZOYUQLoXOpqyNPv4sTio1pABD8v/qShqovckLRczWtNnQsPcwKcCQmwosWkHraj0JNKQAQwosEGhICjDk1DMsdWwzACG+F2ozNKQAQy7JXVzFbawy48EV7ia+Z3Y+P6QAQ07pXpUFA1dn9j5XpABDjtUauqiyYOTqzEWriRRgyFdNrSHrzZhjXTu1mnwWSQGGFFogzJACDLmOIdyTg+RQUJhp43vWEDAFGFKlBVCZIQUYUmgBhBlSgCFf2h4SWrDFMGObiQIMWeA5LVaegX+r2c6ZoQBDLngY9+NAsN49C7hLHz8jhn8pwJAL8OREXODXpE0m1xAKMKS5FsC8DCnAkF/nWmpzLcCo8zKey0QBhhxw9VmLCJi+xWQlmwIM+eQWkRYRMH+LyRYTBRjygSP9bREBy6T3CAMKMKSBXKDkqozBXwowVG0BoCpDCjBcspVqC7DqqkzlOkcBhms7Idf6M7ANrk78pQDDNVRbAGwXVRkKMFRtAaAqQwowtEkEYGpsMFGAoU0iAEVjg4kCDFVbAKjKUIAhVVsAqMpQgKFqCwCoylCAoWoLAFUZCjCkJ0ADKKAq48nYFGD414/fbDrXRgAF0cVrl2u4AEPVFgBQlaEAw+XOtqi2AFhzVcasjABDm0QAUGRVxgaTAEObRABQLDaYBBiqtgCAqgwFGHoCNADMgSdjCzCc2WMIoXUtAoCnaeO11D1FgOFE68+qLQAwbFXGOrYAQwO5AFAsBn8FGA7QImpcSwBgNhotJgGGj28ROSEXAJZFOvHXFpMAw09zLbaIAKAM0haTeRkBxlwLAKBIzMsIMJsKLVafAWB9tMKMACO0AACEGQowM4SWoyP9AWDz3LJNJmFGgFFpAQCozAgwvglCCwBAmBFgNrHybHsIADAUvdVsAWasE3E9fwgAMAXpuUxOABZgnqqypNaQIVwAwFzcslaT6owA82OVRWsIALBUetUZAaZ6//McQuh8HgAAhdLFe1klwAgsAAAINALMrAfJCSwAAIFmpQfpreFFHOL6WWOGBQCAb+njvbKO904BZuJW0CkOMamuAADwepXmEu+tlQAzzCpzmltpVVYAAJi0UtNm8zR7AebrrEqqqAgqAACUE2xSxWa3xgBziC8uDdSmoVqtHwAA1kWXDQ2nweFqzFmbR1s5nz1nXrIvXAUFAAB8V8HpsrmbPEvcyxo/tq7+AIkBOQDfstMKAAAAAElFTkSuQmCC";
+	"iVBORw0KGgoAAAANSUhEUgAAAUAAAABICAYAAACHtCxzAAADTUlEQVR42u3dYXHbQBCG4UAwBEMwBEEwBEEwBDEwBEEwBEEQhEAwhG09vcxkkqaJK9mSbp935vvRTidJE+mdvdu9y0tEvIjMmF1ENBHR/v5zFxHniBhKxvie8d2/P5eP0ZaPufP9lTnjmyBTso+IY5HUTVjXeDzX8rm68rn3fg5CgPIs4d2qsT4iXmM9vJavqSVEIUCZM4eyFF2T8H4ixHP52v0MhQCleumRoRCgTFredpVI718y7CyThQDlLW1pKmRjKP93zwABSsJRldqrvXurQiM2BCgJlrk9531Jb3lMgFJfGuK7W4SN54YAZfviG/hs0j4hERKgbHCpS3zzitDSmADFHp89Qs8ZAcr6urpnfnoaZ11jApR15PSkSwjw+VKGk+ePAGW5Boc5vnXMEWqUEKBocGiUeD4JUB57egPrxqkSAhTLXctizy0ByvSq78Inm+WiGiRA0d3VLfY8E6BocmiSeMYJUFR9qkEhQCk5qPrSVYOu6CdAMdqSfmTGO0CA9vpgb1AI0F4f7A0KAar6oBoUAqwnraoPP6wG/bY6AnSaA6lxioQAqzjDq+rDlGrQmWICdEMzUuMGagLc1FDz6J3FzIyGpwnQUDOyY3iaAI23wLiM944A15CjRgcWapAcvX8EaLwFmTEuQ4CuqEdqXMFPgBod0CDxfhKg8RZkxrgMAbq9BekbJG6XIcBZGh3GW7BVBg0SAjTeguzVoHEZAryr6uu9N6iMXjVIgMZbkBnjMgTo9hakx+0yBKjqg2qQAA01A5npCDBn1WeoGfjDmLUatNcHIO3eoL0+AGn3BlV9ANJWg05zAPiK6k+RuKIewHdUewV/raMtqj5g/mqwI0BNDiAzVTVJLHcBpF0W6+4CmMKmu8VuaAYwx/7giQAfn9Y+H7Dq/cGWADU4gOwibAhwHvFpcADbZFi7CNe81CU+oB4RtgRojw+wR0iAn+b4nN4A8vB2qmSfWYCN374GpKdfcp9wqWrPMhfAx+Xx06vCZ0nv5Ap6AD9kLM7Yb1WApAdg9TKcU3htWc9b3gJ41DK5L67ZLyXAXdm0vK3XL4QHYEEhXoqLmv+5lOFvf3koH6wppWdXrDsYVQGwcq7FVX1x1+mdzw4fffcLbwfXZi9RnEcAAAAASUVORK5CYII=";
 
 const B64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -77,7 +76,7 @@ function getWaveAsset(): string | undefined {
 		if (isfolder && makefolder && !isfolder("_orca")) {
 			makefolder("_orca");
 		}
-		const path = "_orca/wave_v2.png";
+		const path = "_orca/wave_v3.png";
 		if (!isfile || !isfile(path)) {
 			writefile(path, decodeBase64(WAVE_PNG_B64));
 		}
@@ -181,27 +180,6 @@ function Navbar() {
 					<uicorner CornerRadius={new UDim(0, 8)} />
 				</frame>
 			</Canvas>
-
-			{/* Overlapping border (cut out across the center wave so no line crosses the bump) */}
-			{theme.outlined && (
-				<>
-					<Canvas Key="border-left" position={px(0, 0)} size={px(130, 56)} clipsDescendants>
-						<Canvas size={NAVBAR_SIZE}>
-							<Border color={theme.foreground} radius={8} transparency={0.8} />
-						</Canvas>
-					</Canvas>
-					<Canvas Key="border-right" position={px(270, 0)} size={px(130, 56)} clipsDescendants>
-						<Canvas position={px(-270, 0)} size={NAVBAR_SIZE}>
-							<Border color={theme.foreground} radius={8} transparency={0.8} />
-						</Canvas>
-					</Canvas>
-					<Canvas Key="border-bottom" position={px(130, 54)} size={px(140, 2)} clipsDescendants>
-						<Canvas position={px(-130, -54)} size={NAVBAR_SIZE}>
-							<Border color={theme.foreground} radius={8} transparency={0.8} />
-						</Canvas>
-					</Canvas>
-				</>
-			)}
 
 			{/* Tabs */}
 			<NavbarTab page={DashboardPage.Home} />
