@@ -175,7 +175,7 @@ function SliderComponent(props: {
 				>
 					<textlabel
 						Font="GothamBold"
-						Text={binding ? "..." : shortcutEnum ? shortcutEnum.Name : "Bind"}
+						Text={binding ? "..." : shortcutEnum ? shortcutEnum.Name : ""}
 						TextSize={14}
 						TextColor3={buttonForeground}
 						TextXAlignment="Center"

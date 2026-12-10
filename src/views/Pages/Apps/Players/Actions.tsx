@@ -5,10 +5,12 @@ import Canvas from "components/Canvas";
 import Card from "components/Card";
 import { useTheme } from "hooks/use-theme";
 import { DashboardPage } from "store/models/dashboard.model";
+import { useMoltoIcon } from "utils/molto-icon";
 import { px, scale } from "utils/udim2";
 
 function Actions() {
 	const theme = useTheme("apps").players;
+	const espIcon = useMoltoIcon("scan-object-24-filled", "rbxassetid://10723346959", "fluent");
 	return (
 		<Card
 			index={2}
@@ -44,7 +46,10 @@ function Actions() {
 				action="kill"
 				hint="<font face='GothamBlack'>ESP</font> highlight this player"
 				theme={theme}
-				image="rbxassetid://10723346959"
+				image={espIcon.image}
+				imageRectOffset={espIcon.rectOffset}
+				imageRectSize={espIcon.rectSize}
+				iconSize={px(24, 24)}
 				position={px(145, 0)}
 				canDeactivate
 			/>

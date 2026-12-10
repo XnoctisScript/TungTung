@@ -16,11 +16,26 @@ interface Props {
 	image: string;
 	position: UDim2;
 	size?: UDim2;
+	iconSize?: UDim2;
+	imageRectOffset?: Vector2;
+	imageRectSize?: Vector2;
 	canDeactivate?: boolean;
 	borderEnabled?: boolean;
 }
 
-function ActionButton({ action, hint, theme, image, position, size = px(61, 49), canDeactivate, borderEnabled }: Props) {
+function ActionButton({
+	action,
+	hint,
+	theme,
+	image,
+	position,
+	size = px(61, 49),
+	iconSize = px(36, 36),
+	imageRectOffset = Vector2.zero,
+	imageRectSize = Vector2.zero,
+	canDeactivate,
+	borderEnabled,
+}: Props) {
 	const dispatch = useAppDispatch();
 	const active = useAppSelector((state) => state.jobs[action].active);
 
@@ -72,6 +87,8 @@ function ActionButton({ action, hint, theme, image, position, size = px(61, 49),
 		>
 			<imagelabel
 				Image={image}
+				ImageRectOffset={imageRectOffset}
+				ImageRectSize={imageRectSize}
 				ImageColor3={foreground}
 				ImageTransparency={useSpring(
 					active
@@ -81,7 +98,7 @@ function ActionButton({ action, hint, theme, image, position, size = px(61, 49),
 						: theme.button.foregroundTransparency,
 					{},
 				)}
-				Size={px(36, 36)}
+				Size={iconSize}
 				Position={scale(0.5, 0.5)}
 				AnchorPoint={new Vector2(0.5, 0.5)}
 				BackgroundTransparency={1}
