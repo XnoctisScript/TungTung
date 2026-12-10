@@ -8,7 +8,6 @@ import { useViewportSize } from "hooks/common/use-viewport-size";
 import { hex } from "utils/color3";
 import { map } from "utils/number-util";
 import { scale } from "utils/udim2";
-import Hint from "views/Hint";
 import Clock from "../Clock";
 import Navbar from "../Navbar";
 import Pages from "../Pages";
@@ -75,7 +74,6 @@ function Dashboard() {
 					}}
 				>
 					<Pages />
-					<Hint />
 				</Canvas>
 				<Navbar />
 				<Clock />
