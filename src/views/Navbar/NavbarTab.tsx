@@ -15,20 +15,13 @@ interface Props {
 
 const TAB_SIZE = px(80, 56);
 
-const PAGE_TO_FLUENT_ICON: Record<DashboardPage, string> = {
-	[DashboardPage.Home]: "home-24-filled",
-	[DashboardPage.Apps]: "apps-24-filled",
-	[DashboardPage.Scripts]: "script-24-filled",
-	[DashboardPage.Music]: "music-note-2-24-filled",
-	[DashboardPage.Options]: "settings-24-filled",
-};
-
 function NavbarTab({ page }: Props) {
 	const theme = useTheme("navbar");
 	const isActive = useIsPageOpen(page);
 	const dispatch = useAppDispatch();
 	const [isHovered, setHovered] = useState(false);
-	const icon = useMoltoIcon(PAGE_TO_FLUENT_ICON[page], PAGE_TO_ICON[page], "fluent");
+	const musicIcon = useMoltoIcon("music-note-2-24-filled", PAGE_TO_ICON[DashboardPage.Music], "fluent");
+	const isMusic = page === DashboardPage.Music;
 
 	return (
 		<textbutton
@@ -45,12 +38,12 @@ function NavbarTab({ page }: Props) {
 			}}
 		>
 			<imagelabel
-				Image={icon.image}
-				ImageRectOffset={icon.rectOffset}
-				ImageRectSize={icon.rectSize}
+				Image={isMusic ? musicIcon.image : PAGE_TO_ICON[page]}
+				ImageRectOffset={isMusic ? musicIcon.rectOffset : Vector2.zero}
+				ImageRectSize={isMusic ? musicIcon.rectSize : Vector2.zero}
 				ImageColor3={theme.foreground}
 				ImageTransparency={useSpring(isActive ? 0 : isHovered ? 0.5 : 0.75, {})}
-				Size={px(24, 24)}
+				Size={isMusic ? px(26, 26) : px(36, 36)}
 				Position={scale(0.5, 0.5)}
 				AnchorPoint={new Vector2(0.5, 0.5)}
 				BackgroundTransparency={1}

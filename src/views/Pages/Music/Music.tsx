@@ -264,7 +264,6 @@ function Music() {
 	const playIcon = useMoltoIcon("play-24-filled", "", "fluent");
 	const pauseIcon = useMoltoIcon("pause-24-filled", "", "fluent");
 	const nextIcon = useMoltoIcon("next-24-filled", "", "fluent");
-	const loopIcon = useMoltoIcon("arrow-sync-24-filled", "rbxassetid://10734933826", "fluent");
 	const queueIcon = useMoltoIcon("comment-quote-24-filled", "rbxassetid://10723427081", "fluent");
 
 	const [browserTab, setBrowserTab] = useState<"search" | "queue">("search");
@@ -878,9 +877,7 @@ function Music() {
 								transparency={isLooped ? 0.75 : 1}
 							>
 								<imagelabel
-									Image={loopIcon.image}
-									ImageRectOffset={loopIcon.rectOffset}
-									ImageRectSize={loopIcon.rectSize}
+									Image={isLooped ? "rbxassetid://10734933826" : "rbxassetid://10734933966"}
 									ImageColor3={isLooped ? accent : theme.foreground}
 									ImageTransparency={isLooped ? 0 : 0.45}
 									Size={px(20, 20)}
