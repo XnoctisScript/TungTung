@@ -31,6 +31,66 @@ for (let x = 0; x < WAVE_WIDTH; x += WAVE_SLICE_WIDTH) {
 	}
 }
 
+const WAVE_PNG_B64 =
+	"iVBORw0KGgoAAAANSUhEUgAAAjAAAABICAYAAADoH8/qAAAERElEQVR42u3d623iQBhG4ZRACZRACS6BEijBJdABJbgEl+ASXAIlUMJsIs3sziYkIuDb2M+RjlbaH7shAfvNdxm/hRDeSDJ6CCFU0fr9786Z3R2v4Xmu3/yb+f9ZZ1/Pwc+HZNI3gdyOKQikcNDGwNCH8ujj195mrye9Pj9rUoAhWWAF5Rhv6E28yd/C9rjF197E78VRBYcUYEguK6i82srZGtesVSXYkAIMyRFbP3VWUcE4pIpNrRVFCjAkf19ZOYUQLoXOpqyNPv4sTio1pABD8v/qShqovckLRczWtNnQsPcwKcCQmwosWkHraj0JNKQAQwosEGhICjDk1DMsdWwzACG+F2ozNKQAQy7JXVzFbawy48EV7ia+Z3Y+P6QAQ07pXpUFA1dn9j5XpABDjtUauqiyYOTqzEWriRRgyFdNrSHrzZhjXTu1mnwWSQGGFFogzJACDLmOIdyTg+RQUJhp43vWEDAFGFKlBVCZIQUYUmgBhBlSgCFf2h4SWrDFMGObiQIMWeA5LVaegX+r2c6ZoQBDLngY9+NAsN49C7hLHz8jhn8pwJAL8OREXODXpE0m1xAKMKS5FsC8DCnAkF/nWmpzLcCo8zKey0QBhhxw9VmLCJi+xWQlmwIM+eQWkRYRMH+LyRYTBRjygSP9bREBy6T3CAMKMKSBXKDkqozBXwowVG0BoCpDCjBcspVqC7DqqkzlOkcBhms7Idf6M7ANrk78pQDDNVRbAGwXVRkKMFRtAaAqQwowtEkEYGpsMFGAoU0iAEVjg4kCDFVbAKjKUIAhVVsAqMpQgKFqCwCoylCAoWoLAFUZCjCkJ0ADKKAq48nYFGD414/fbDrXRgAF0cVrl2u4AEPVFgBQlaEAw+XOtqi2AFhzVcasjABDm0QAUGRVxgaTAEObRABQLDaYBBiqtgCAqgwFGHoCNADMgSdjCzCc2WMIoXUtAoCnaeO11D1FgOFE68+qLQAwbFXGOrYAQwO5AFAsBn8FGA7QImpcSwBgNhotJgGGj28ROSEXAJZFOvHXFpMAw09zLbaIAKAM0haTeRkBxlwLAKBIzMsIMJsKLVafAWB9tMKMACO0AACEGQowM4SWoyP9AWDz3LJNJmFGgFFpAQCozAgwvglCCwBAmBFgNrHybHsIADAUvdVsAWasE3E9fwgAMAXpuUxOABZgnqqypNaQIVwAwFzcslaT6owA82OVRWsIALBUetUZAaZ6//McQuh8HgAAhdLFe1klwAgsAAAINALMrAfJCSwAAIFmpQfpreFFHOL6WWOGBQCAb+njvbKO904BZuJW0CkOMamuAADwepXmEu+tlQAzzCpzmltpVVYAAJi0UtNm8zR7AebrrEqqqAgqAACUE2xSxWa3xgBziC8uDdSmoVqtHwAA1kWXDQ2nweFqzFmbR1s5nz1nXrIvXAUFAAB8V8HpsrmbPEvcyxo/tq7+AIkBOQDfstMKAAAAAElFTkSuQmCC";
+
+const B64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+function decodeBase64(input: string): string {
+	const lookup = new Map<string, number>();
+	for (let i = 1; i <= B64_ALPHABET.size(); i++) {
+		lookup.set(B64_ALPHABET.sub(i, i), i - 1);
+	}
+	const out: string[] = [];
+	let acc = 0;
+	let bits = 0;
+	for (let i = 1; i <= input.size(); i++) {
+		const ch = input.sub(i, i);
+		if (ch === "=") {
+			break;
+		}
+		const val = lookup.get(ch);
+		if (val !== undefined) {
+			acc = acc * 64 + val;
+			bits += 6;
+			if (bits >= 8) {
+				bits -= 8;
+				const byte = math.floor(acc / 2 ** bits) % 256;
+				out.push(string.char(byte));
+			}
+		}
+	}
+	return out.join("");
+}
+
+let cachedWaveAsset: string | undefined;
+function getWaveAsset(): string | undefined {
+	if (cachedWaveAsset !== undefined) {
+		return cachedWaveAsset;
+	}
+	const customAssetFn = getcustomasset ?? getsynasset;
+	if (!customAssetFn || !writefile) {
+		return undefined;
+	}
+	const [ok, asset] = pcall(() => {
+		if (isfolder && makefolder && !isfolder("_orca")) {
+			makefolder("_orca");
+		}
+		const path = "_orca/wave_v1.png";
+		if (!isfile || !isfile(path)) {
+			writefile(path, decodeBase64(WAVE_PNG_B64));
+		}
+		return customAssetFn(path);
+	});
+	if (ok && typeIs(asset, "string") && asset !== "") {
+		cachedWaveAsset = asset;
+		return asset;
+	}
+	return undefined;
+}
+
+const WAVE_ASSET = getWaveAsset();
+
 function Navbar() {
 	const theme = useTheme("navbar");
 	const page = useCurrentPage();
@@ -61,23 +121,34 @@ function Navbar() {
 				sequenceColor={alpha.map((a) => getColorInSequence(theme.accentGradient.color, a + 0.5 / TAB_COUNT))}
 			/>
 
-			{/* Smooth bell-curve wave above center Music tab */}
+			{/* Smooth anti-aliased bell-curve wave above center Music tab */}
 			<frame
 				Size={px(WAVE_WIDTH, WAVE_PEAK)}
 				Position={new UDim2(0.5, 0, 0, -WAVE_PEAK)}
 				AnchorPoint={new Vector2(0.5, 0)}
 				BackgroundTransparency={1}
 			>
-				{WAVE_SLICES.map((slice) => (
-					<frame
-						Key={`wave-${slice.x}`}
-						Size={px(WAVE_SLICE_WIDTH, slice.h)}
-						Position={px(slice.x, WAVE_PEAK - slice.h)}
-						BackgroundColor3={theme.background}
-						BackgroundTransparency={theme.transparency}
-						BorderSizePixel={0}
+				{WAVE_ASSET !== undefined ? (
+					<imagelabel
+						Image={WAVE_ASSET}
+						ImageColor3={theme.background}
+						ImageTransparency={theme.transparency}
+						ScaleType="Stretch"
+						Size={scale(1, 1)}
+						BackgroundTransparency={1}
 					/>
-				))}
+				) : (
+					WAVE_SLICES.map((slice) => (
+						<frame
+							Key={`wave-${slice.x}`}
+							Size={px(WAVE_SLICE_WIDTH, slice.h)}
+							Position={px(slice.x, WAVE_PEAK - slice.h)}
+							BackgroundColor3={theme.background}
+							BackgroundTransparency={theme.transparency}
+							BorderSizePixel={0}
+						/>
+					))
+				)}
 			</frame>
 
 			{/* Body */}
