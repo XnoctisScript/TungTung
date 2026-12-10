@@ -19,7 +19,8 @@ function Themes() {
 			page={DashboardPage.Options}
 			theme={theme}
 			size={px(326, 416)}
-			position={new UDim2(0, 374, 1, 0)}
+			position={scale(1, 1)}
+			anchor={new Vector2(1, 1)}
 		>
 			<textlabel
 				Text="Themes"

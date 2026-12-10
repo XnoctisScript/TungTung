@@ -20,19 +20,23 @@ interface Props extends Roact.PropsWithChildren {
 	theme: ViewTheme;
 	size: UDim2;
 	position: UDim2;
+	anchor?: Vector2;
 }
 
-function Card({ index, page, theme, size, position, [Roact.Children]: children }: Props) {
+function Card({ index, page, theme, size, position, anchor = new Vector2(0, 1), [Roact.Children]: children }: Props) {
 	const isOpen = useIsPageOpen(page);
 	const isActive = useDelayedUpdate(isOpen, index * 40);
 
-	const positionWhenHidden = new UDim2(new UDim(), position.Y)
-		.sub(px((size.X.Offset + 48) * 2 - position.X.Offset, 0))
-		.sub(px(size.X.Offset + 48 * 2, 0));
+	const positionWhenHidden =
+		anchor.X >= 0.5
+			? new UDim2(position.X, position.Y).add(px(size.X.Offset + 48 * 2, 0))
+			: new UDim2(new UDim(), position.Y)
+					.sub(px((size.X.Offset + 48) * 2 - position.X.Offset, 0))
+					.sub(px(size.X.Offset + 48 * 2, 0));
 
 	return (
 		<Canvas
-			anchor={new Vector2(0, 1)}
+			anchor={anchor}
 			size={size}
 			position={useSpring(isActive ? position : positionWhenHidden, { frequency: 2, dampingRatio: 0.8 })}
 		>
