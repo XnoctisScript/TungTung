@@ -50,24 +50,34 @@ function usePlayers() {
 	return players;
 }
 
-function Selection() {
+interface Props {
+	searchQuery?: string;
+}
+
+function Selection({ searchQuery = "" }: Props) {
 	const dispatch = useAppDispatch();
 	const players = usePlayers();
 	const playerSelected = useAppSelector((state) => state.dashboard.apps.playerSelected);
 
-	// Sort players by name and move the selected player to the top of the list.
+	// Sort players by name, filter by search query, and move the selected player to the top of the list.
 	const sortedPlayers = useMemo(() => {
+		const q = searchQuery.lower().gsub("^%s*(.-)%s*$", "%1")[0];
+		const matchesQuery = (p: Player) =>
+			q === "" ||
+			p.Name.lower().find(q, 1, true)[0] !== undefined ||
+			p.DisplayName.lower().find(q, 1, true)[0] !== undefined;
+
 		const selected = players.find((p) => p.Name === playerSelected);
 		const sorted = players
-			.filter((p) => p.Name !== playerSelected && (p !== Players.LocalPlayer || IS_DEV))
+			.filter((p) => p.Name !== playerSelected && (p !== Players.LocalPlayer || IS_DEV) && matchesQuery(p))
 			.sort((a, b) => a.Name.lower() < b.Name.lower());
 
-		return selected ? [selected, ...sorted] : sorted;
-	}, [players, playerSelected]);
+		return selected && matchesQuery(selected) ? [selected, ...sorted] : sorted;
+	}, [players, playerSelected, searchQuery]);
 
 	// Deselect the player if they are no longer in the game.
 	useEffect(() => {
-		if (playerSelected !== undefined && !sortedPlayers.find((player) => player.Name === playerSelected)) {
+		if (playerSelected !== undefined && !players.find((player) => player.Name === playerSelected)) {
 			dispatch(playerDeselected());
 		}
 	}, [players, playerSelected]);
