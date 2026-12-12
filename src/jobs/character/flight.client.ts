@@ -20,8 +20,45 @@ let speed = 16;
 // The root part, humanoid, and current CFrame. Undefined when there is no character.
 let humanoidRoot: BasePart | undefined;
 let humanoid: Humanoid | undefined;
+let walkTrack: AnimationTrack | undefined;
 let coordinate: CFrame | undefined;
 let coordinateSpring = new GroupMotor([0, 0, 0], false);
+
+function loadWalkTrack(character?: Model) {
+	if (walkTrack) {
+		pcall(() => walkTrack!.Stop(0.1));
+		walkTrack = undefined;
+	}
+	if (!character || !humanoid) {
+		return;
+	}
+	const animate = character.FindFirstChild("Animate");
+	const walkFolder = animate?.FindFirstChild("walk") ?? animate?.FindFirstChild("run");
+	const anim = walkFolder?.FindFirstChildOfClass("Animation");
+	if (!anim) {
+		return;
+	}
+	const animator = humanoid.FindFirstChildOfClass("Animator") ?? humanoid;
+	const [ok, track] = pcall(() => (animator as Animator).LoadAnimation(anim));
+	if (ok && typeIs(track, "Instance") && track.IsA("AnimationTrack")) {
+		track.Priority = Enum.AnimationPriority.Movement;
+		track.Looped = true;
+		walkTrack = track;
+	}
+}
+
+function updateWalkAnimation(moving: boolean) {
+	if (!walkTrack) {
+		return;
+	}
+	if (moving) {
+		if (!walkTrack.IsPlaying) {
+			walkTrack.Play(0.15, 1, 1);
+		}
+	} else if (walkTrack.IsPlaying) {
+		walkTrack.Stop(0.15);
+	}
+}
 
 function getUprightCFrame(pos: Vector3): CFrame {
 	const look = Workspace.CurrentCamera!.CFrame.LookVector;
@@ -51,6 +88,7 @@ async function main() {
 			resetSpring();
 			setGroundedState(true);
 		} else {
+			updateWalkAnimation(false);
 			setGroundedState(false);
 		}
 	});
@@ -73,19 +111,11 @@ async function main() {
 			coordinateSpring.step(deltaTime);
 
 			const [x, y, z] = coordinateSpring.getValue();
-			const dir = getUnitDirection();
-			if (dir.Magnitude > 0) {
-				const cam = Workspace.CurrentCamera!.CFrame;
-				const worldMove = cam.RightVector.mul(dir.X).add(cam.LookVector.mul(-dir.Z));
-				const flatMove = new Vector3(worldMove.X, 0, worldMove.Z);
-				const animVel = flatMove.Magnitude > 0.001 ? flatMove.Unit.mul(math.clamp(speed, 12, 24)) : new Vector3();
-				humanoidRoot.AssemblyLinearVelocity = animVel;
-			} else {
-				humanoidRoot.AssemblyLinearVelocity = new Vector3();
-			}
+			humanoidRoot.AssemblyLinearVelocity = new Vector3();
 			humanoidRoot.AssemblyAngularVelocity = new Vector3();
 			humanoidRoot.CFrame = getUprightCFrame(new Vector3(x, y, z));
 			setGroundedState(true);
+			updateWalkAnimation(getUnitDirection().Magnitude > 0);
 		}
 	});
 
@@ -104,6 +134,7 @@ async function main() {
 		}
 		if (newHumanoid && newHumanoid.IsA("Humanoid")) {
 			humanoid = newHumanoid;
+			loadWalkTrack(character);
 		}
 		resetCoordinate();
 		resetSpring();
@@ -118,6 +149,7 @@ async function main() {
 	}
 	if (currentHumanoid) {
 		humanoid = currentHumanoid;
+		loadWalkTrack(player.Character);
 		setGroundedState(enabled);
 	}
 }
