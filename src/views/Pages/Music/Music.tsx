@@ -290,10 +290,13 @@ function Music() {
 	const [queue, setQueue] = useState<TrackItem[]>(() => scanLocalTracks());
 	const [currentTrack, setCurrentTrack] = useState<TrackItem | undefined>(() => {
 		const lastId = loadLastTrackId();
-		if (lastId === undefined) {
-			return undefined;
+		if (lastId !== undefined) {
+			const exact = queue.find((t) => t.id === lastId);
+			if (exact) {
+				return exact;
+			}
 		}
-		return queue.find((t) => t.id === lastId);
+		return queue.find((t) => t.coverAsset !== undefined) ?? queue[0];
 	});
 	const [status, setStatus] = useState("Ready");
 	const [isPlaying, setIsPlaying] = useState(false);

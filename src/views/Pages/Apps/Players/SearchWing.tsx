@@ -165,7 +165,7 @@ function SearchWing({ query, onQueryChange }: Props) {
 			{/* Clean search text input */}
 			<textbox
 				Text={query}
-				PlaceholderText="Search"
+				PlaceholderText=""
 				PlaceholderColor3={theme.foreground}
 				Font="GothamBold"
 				TextSize={14}

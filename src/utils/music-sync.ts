@@ -1,11 +1,47 @@
+import { HttpService } from "@rbxts/services";
+
 export interface MusicWidgetState {
 	coverAsset?: string;
 	isPlaying: boolean;
 	volume: number;
 }
 
+function getInitialCoverAsset(): string | undefined {
+	const loadAsset = getcustomasset ?? getsynasset;
+	if (!loadAsset || !isfolder || !isfolder("_orca/music")) {
+		return undefined;
+	}
+	const lastFile = "_orca/music/last.json";
+	if (readfile && isfile && isfile(lastFile)) {
+		const [ok, decoded] = pcall(() => HttpService.JSONDecode(readfile!(lastFile)) as { id?: string });
+		if (ok && typeIs(decoded, "table") && typeIs(decoded.id, "string")) {
+			const coverPath = `_orca/music/${decoded.id}.jpg`;
+			if (isfile(coverPath)) {
+				const [assetOk, asset] = pcall(() => loadAsset(coverPath));
+				if (assetOk && typeIs(asset, "string") && asset !== "") {
+					return asset;
+				}
+			}
+		}
+	}
+	if (listfiles) {
+		const [ok, files] = pcall(() => listfiles!("_orca/music"));
+		if (ok && typeIs(files, "table")) {
+			for (const filePath of files as string[]) {
+				if (filePath.sub(-4).lower() === ".jpg") {
+					const [assetOk, asset] = pcall(() => loadAsset(filePath));
+					if (assetOk && typeIs(asset, "string") && asset !== "") {
+						return asset;
+					}
+				}
+			}
+		}
+	}
+	return undefined;
+}
+
 let state: MusicWidgetState = {
-	coverAsset: undefined,
+	coverAsset: getInitialCoverAsset(),
 	isPlaying: false,
 	volume: 0.5,
 };
