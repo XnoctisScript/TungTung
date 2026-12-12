@@ -10,7 +10,7 @@ import { DashboardPage } from "store/models/dashboard.model";
 import { px, scale } from "utils/udim2";
 import ShortcutItem, { ENTRY_HEIGHT, PADDING } from "./ShortcutItem";
 
-const ENTRY_COUNT = 6; // Hardcoded for now
+const ENTRY_COUNT = 3; // Open Orca, Set freecam, Set ghost mode
 
 function Shortcuts() {
 	const store = useAppStore();
@@ -53,23 +53,13 @@ function Shortcuts() {
 					/>
 					<ShortcutItem
 						onActivate={() => {
-							dispatch(setJobActive("flight", !store.getState().jobs.flight.active));
-						}}
-						onSelect={setSelectedItem}
-						selectedItem={selectedItem}
-						action="toggleFlight"
-						description="Toggle flight"
-						index={1}
-					/>
-					<ShortcutItem
-						onActivate={() => {
 							dispatch(setJobActive("freecam", !store.getState().jobs.freecam.active));
 						}}
 						onSelect={setSelectedItem}
 						selectedItem={selectedItem}
 						action="setFreecam"
 						description="Set freecam"
-						index={2}
+						index={1}
 					/>
 					<ShortcutItem
 						onActivate={() => {
@@ -79,27 +69,7 @@ function Shortcuts() {
 						selectedItem={selectedItem}
 						action="setGhost"
 						description="Set ghost mode"
-						index={3}
-					/>
-					<ShortcutItem
-						onActivate={() => {
-							dispatch(setJobActive("walkSpeed", !store.getState().jobs.walkSpeed.active));
-						}}
-						onSelect={setSelectedItem}
-						selectedItem={selectedItem}
-						action="setSpeed"
-						description="Set walk speed"
-						index={4}
-					/>
-					<ShortcutItem
-						onActivate={() => {
-							dispatch(setJobActive("jumpHeight", !store.getState().jobs.jumpHeight.active));
-						}}
-						onSelect={setSelectedItem}
-						selectedItem={selectedItem}
-						action="setJumpHeight"
-						description="Set jump height"
-						index={5}
+						index={2}
 					/>
 				</scrollingframe>
 			</Canvas>

@@ -33,21 +33,27 @@ function loadWalkTrack(character?: Model) {
 		return;
 	}
 	const animate = character.FindFirstChild("Animate");
-	const walkFolder = animate?.FindFirstChild("walk") ?? animate?.FindFirstChild("run");
-	const anim = walkFolder?.FindFirstChildOfClass("Animation");
+	const runFolder = animate?.FindFirstChild("run") ?? animate?.FindFirstChild("walk");
+	let anim = runFolder?.FindFirstChildOfClass("Animation");
 	if (!anim) {
-		return;
+		const fallback = new Instance("Animation");
+		fallback.AnimationId =
+			humanoid.RigType === Enum.HumanoidRigType.R15 ? "rbxassetid://913376220" : "rbxassetid://180426354";
+		anim = fallback;
 	}
 	const animator = humanoid.FindFirstChildOfClass("Animator") ?? humanoid;
-	const [ok, track] = pcall(() => (animator as Animator).LoadAnimation(anim));
+	const [ok, track] = pcall(() => (animator as Animator).LoadAnimation(anim!));
 	if (ok && typeIs(track, "Instance") && track.IsA("AnimationTrack")) {
-		track.Priority = Enum.AnimationPriority.Movement;
+		track.Priority = Enum.AnimationPriority.Action;
 		track.Looped = true;
 		walkTrack = track;
 	}
 }
 
 function updateWalkAnimation(moving: boolean) {
+	if (moving && !walkTrack) {
+		loadWalkTrack(player.Character);
+	}
 	if (!walkTrack) {
 		return;
 	}
