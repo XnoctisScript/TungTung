@@ -165,17 +165,17 @@ function SearchWing({ query, onQueryChange }: Props) {
 			{/* Clean search text input */}
 			<textbox
 				Text={query}
-				PlaceholderText="search player..."
+				PlaceholderText="Search"
 				PlaceholderColor3={theme.foreground}
-				Font="Gotham"
+				Font="GothamBold"
 				TextSize={14}
 				TextColor3={theme.foreground}
-				TextTransparency={useSpring(focused || query !== "" ? 0 : 0.3, {})}
-				TextXAlignment="Left"
+				TextTransparency={useSpring(focused || query !== "" ? 0 : 0.35, {})}
+				TextXAlignment="Center"
 				ClearTextOnFocus={false}
 				ClipsDescendants
-				Size={px(142, 32)}
-				Position={new UDim2(0, 16, 0.5, 0)}
+				Size={px(146, 32)}
+				Position={new UDim2(0, 12, 0.5, 0)}
 				AnchorPoint={new Vector2(0, 0.5)}
 				BackgroundTransparency={1}
 				ZIndex={4}
