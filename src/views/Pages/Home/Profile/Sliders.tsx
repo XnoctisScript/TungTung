@@ -6,11 +6,11 @@ import BrightButton from "components/BrightButton";
 import BrightSlider from "components/BrightSlider";
 import Canvas from "components/Canvas";
 import { SpringOptions } from "hooks/common/flipper-hooks";
-import { useAppDispatch, useAppSelector } from "hooks/common/rodux-hooks";
+import { useAppDispatch, useAppSelector, useAppStore } from "hooks/common/rodux-hooks";
 import { useSpring } from "hooks/common/use-spring";
 import { useTheme } from "hooks/use-theme";
 import { clearHint, setHint } from "store/actions/dashboard.action";
-import { setJobValue } from "store/actions/jobs.action";
+import { setJobActive, setJobValue } from "store/actions/jobs.action";
 import { removeShortcut, setShortcut } from "store/actions/options.action";
 import { JobsWithValue } from "store/models/jobs.model";
 import { px } from "utils/udim2";
@@ -73,6 +73,7 @@ function SliderComponent(props: {
 	connectBottomRight?: boolean;
 }) {
 	const theme = useTheme("home").profile;
+	const store = useAppStore();
 	const dispatch = useAppDispatch();
 
 	const job = useAppSelector((state) => state.jobs[props.jobName]);
@@ -114,6 +115,19 @@ function SliderComponent(props: {
 		});
 		return () => handle.Disconnect();
 	}, [binding, shortcutAction]);
+
+	useEffect(() => {
+		if (binding || shortcut === undefined) {
+			return;
+		}
+		const handle = UserInputService.InputBegan.Connect((input, gameProcessed) => {
+			if (!gameProcessed && input.KeyCode.Value === shortcut) {
+				const currentActive = store.getState().jobs[props.jobName].active;
+				dispatch(setJobActive(props.jobName, !currentActive));
+			}
+		});
+		return () => handle.Disconnect();
+	}, [binding, shortcut, props.jobName]);
 
 	const accent = theme.highlight[props.jobName];
 
