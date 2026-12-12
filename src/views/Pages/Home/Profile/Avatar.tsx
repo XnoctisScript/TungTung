@@ -1,7 +1,6 @@
 import Roact from "@rbxts/roact";
 import { hooked } from "@rbxts/roact-hooked";
 import { Players } from "@rbxts/services";
-import Border from "components/Border";
 import Canvas from "components/Canvas";
 import { useTheme } from "hooks/use-theme";
 import { px } from "utils/udim2";
@@ -21,14 +20,6 @@ function Avatar() {
 			>
 				<uicorner CornerRadius={new UDim(1, 0)} />
 			</imagelabel>
-
-			<Border size={4} radius="circular">
-				<uigradient
-					Color={theme.avatar.gradient.color}
-					Transparency={theme.avatar.gradient.transparency}
-					Rotation={theme.avatar.gradient.rotation}
-				/>
-			</Border>
 		</Canvas>
 	);
 }

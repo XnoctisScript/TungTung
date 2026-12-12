@@ -17,6 +17,7 @@ import { px, scale } from "utils/udim2";
 
 const MUSIC_FOLDER = "_orca/music";
 const META_FILE = `${MUSIC_FOLDER}/meta.json`;
+const LAST_TRACK_FILE = `${MUSIC_FOLDER}/last.json`;
 const ENTRY_HEIGHT = 50;
 const ENTRY_PADDING = 8;
 const LYRIC_HEIGHT = 28;
@@ -162,6 +163,22 @@ function saveTrackMeta(track: TrackItem) {
 	saveMetaMap(meta);
 }
 
+function loadLastTrackId(): string | undefined {
+	if (!readfile || !isfile(LAST_TRACK_FILE)) {
+		return undefined;
+	}
+	const [ok, decoded] = pcall(() => HttpService.JSONDecode(readfile!(LAST_TRACK_FILE)) as { id?: string });
+	return ok && typeIs(decoded, "table") && typeIs(decoded.id, "string") ? decoded.id : undefined;
+}
+
+function saveLastTrackId(trackId: string) {
+	if (!writefile) {
+		return;
+	}
+	ensureMusicFolder();
+	pcall(() => writefile!(LAST_TRACK_FILE, HttpService.JSONEncode({ id: trackId })));
+}
+
 function loadOrDownloadCover(trackId: string, artworkUrl?: string): string | undefined {
 	const loadAsset = getAssetLoader();
 	if (!loadAsset) {
@@ -271,7 +288,13 @@ function Music() {
 	const [query, setQuery] = useState("");
 	const [searchResults, setSearchResults] = useState<TrackItem[]>([]);
 	const [queue, setQueue] = useState<TrackItem[]>(() => scanLocalTracks());
-	const [currentTrack, setCurrentTrack] = useState<TrackItem | undefined>(undefined);
+	const [currentTrack, setCurrentTrack] = useState<TrackItem | undefined>(() => {
+		const lastId = loadLastTrackId();
+		if (lastId === undefined) {
+			return undefined;
+		}
+		return queue.find((t) => t.id === lastId);
+	});
 	const [status, setStatus] = useState("Ready");
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [isLooped, setIsLooped] = useState(false);
@@ -609,6 +632,7 @@ function Music() {
 				sound.Play();
 
 				const savedTrack: TrackItem = { ...track, localPath: filePath, coverAsset };
+				saveLastTrackId(savedTrack.id);
 				setCurrentTrack(savedTrack);
 				setQueue((prev) => {
 					const exists = prev.some((t) => t.id === savedTrack.id);
@@ -631,8 +655,9 @@ function Music() {
 	function togglePlay() {
 		const sound = soundRef.current;
 		if (!sound || sound.SoundId === "") {
-			if (queue.size() > 0) {
-				playTrack(queue[0]);
+			const target = currentTrack ?? queue[0];
+			if (target !== undefined) {
+				playTrack(target);
 			}
 			return;
 		}
