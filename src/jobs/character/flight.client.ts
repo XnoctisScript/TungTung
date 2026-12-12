@@ -73,7 +73,16 @@ async function main() {
 			coordinateSpring.step(deltaTime);
 
 			const [x, y, z] = coordinateSpring.getValue();
-			humanoidRoot.AssemblyLinearVelocity = new Vector3();
+			const dir = getUnitDirection();
+			if (dir.Magnitude > 0) {
+				const cam = Workspace.CurrentCamera!.CFrame;
+				const worldMove = cam.RightVector.mul(dir.X).add(cam.LookVector.mul(-dir.Z));
+				const flatMove = new Vector3(worldMove.X, 0, worldMove.Z);
+				const animVel = flatMove.Magnitude > 0.001 ? flatMove.Unit.mul(math.clamp(speed, 12, 24)) : new Vector3();
+				humanoidRoot.AssemblyLinearVelocity = animVel;
+			} else {
+				humanoidRoot.AssemblyLinearVelocity = new Vector3();
+			}
 			humanoidRoot.AssemblyAngularVelocity = new Vector3();
 			humanoidRoot.CFrame = getUprightCFrame(new Vector3(x, y, z));
 			setGroundedState(true);
