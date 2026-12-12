@@ -17,10 +17,30 @@ const moveDirection = {
 let enabled = false;
 let speed = 16;
 
-// The root part and current CFrame. Undefined when there is no character.
+// The root part, humanoid, and current CFrame. Undefined when there is no character.
 let humanoidRoot: BasePart | undefined;
+let humanoid: Humanoid | undefined;
 let coordinate: CFrame | undefined;
 let coordinateSpring = new GroupMotor([0, 0, 0], false);
+
+function getUprightCFrame(pos: Vector3): CFrame {
+	const look = Workspace.CurrentCamera!.CFrame.LookVector;
+	const flatLook = new Vector3(look.X, 0, look.Z);
+	if (flatLook.Magnitude > 0.001) {
+		return CFrame.lookAt(pos, pos.add(flatLook.Unit));
+	}
+	return new CFrame(pos);
+}
+
+function setGroundedState(active: boolean) {
+	if (!humanoid) {
+		return;
+	}
+	humanoid.SetStateEnabled(Enum.HumanoidStateType.Freefall, !active);
+	if (active && humanoid.GetState() !== Enum.HumanoidStateType.Running) {
+		humanoid.ChangeState(Enum.HumanoidStateType.Running);
+	}
+}
 
 async function main() {
 	await onJobChange("flight", (job) => {
@@ -29,6 +49,9 @@ async function main() {
 		if (enabled) {
 			resetCoordinate();
 			resetSpring();
+			setGroundedState(true);
+		} else {
+			setGroundedState(false);
 		}
 	});
 
@@ -51,31 +74,42 @@ async function main() {
 
 			const [x, y, z] = coordinateSpring.getValue();
 			humanoidRoot.AssemblyLinearVelocity = new Vector3();
-			humanoidRoot.CFrame = Workspace.CurrentCamera!.CFrame.Rotation.add(new Vector3(x, y, z));
+			humanoidRoot.AssemblyAngularVelocity = new Vector3();
+			humanoidRoot.CFrame = getUprightCFrame(new Vector3(x, y, z));
+			setGroundedState(true);
 		}
 	});
 
-	// Update root part CFrame with the Camera's current direction. May be removed
-	// in the future.
+	// Update root part CFrame upright with the Camera's horizontal direction.
 	RunService.RenderStepped.Connect(() => {
 		if (enabled && humanoidRoot && coordinate) {
-			humanoidRoot.CFrame = Workspace.CurrentCamera!.CFrame.Rotation.add(humanoidRoot.CFrame.Position);
+			humanoidRoot.CFrame = getUprightCFrame(humanoidRoot.CFrame.Position);
 		}
 	});
 
 	player.CharacterAdded.Connect((character) => {
 		const newHumanoidRoot = character.WaitForChild("HumanoidRootPart", 5);
+		const newHumanoid = character.FindFirstChildOfClass("Humanoid") ?? character.WaitForChild("Humanoid", 5);
 		if (newHumanoidRoot && newHumanoidRoot.IsA("BasePart")) {
 			humanoidRoot = newHumanoidRoot;
 		}
+		if (newHumanoid && newHumanoid.IsA("Humanoid")) {
+			humanoid = newHumanoid;
+		}
 		resetCoordinate();
 		resetSpring();
+		setGroundedState(enabled);
 	});
 
 	const currentHumanoidRoot = player.Character?.FindFirstChild("HumanoidRootPart");
+	const currentHumanoid = player.Character?.FindFirstChildOfClass("Humanoid");
 	if (currentHumanoidRoot && currentHumanoidRoot.IsA("BasePart")) {
 		humanoidRoot = currentHumanoidRoot;
 		resetCoordinate();
+	}
+	if (currentHumanoid) {
+		humanoid = currentHumanoid;
+		setGroundedState(enabled);
 	}
 }
 
